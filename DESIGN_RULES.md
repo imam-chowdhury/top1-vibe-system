@@ -41,6 +41,8 @@ Keep semantic names for surface, text, action, focus, success and error roles. D
 
 ## Compare the rendered result
 
+For a new direction or redesign, name the few visible decisions that define the concept, such as the focal content, reading order and type hierarchy. Compare those decisions with the actual narrow and wide renders. Fix unintended drift and explain intentional adaptations that improve task completion. Use the approved reference or a lightweight layout sketch when available.
+
 For a professional workspace, prototype neutral surfaces and hairlines where grouping needs help. Check small text and control boundaries against the actual background. Tune heading tracking for the script. Reserve tabular digits for comparisons, monospace for technical content, and shortcuts for frequent actions. Pair each shortcut with a visible, accessible route. Apply press or hover feedback where it clarifies a state change. Preserve target size, focus visibility and reduced-motion behavior.
 
 For a polish pass, keep the approved direction and identify a specific symptom, screen, input method and expected result. For example, reproduce scroll stutter, pause an off-screen canvas, then compare frame timing on the same phone or clearly identified emulator. Keep pricing and checkout readable during scroll. Replay the fix at phone, tablet and desktop widths and with reduced motion enabled. Separate observations from device coverage still pending.

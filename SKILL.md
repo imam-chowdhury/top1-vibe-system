@@ -87,4 +87,6 @@ Identify the affected journey and define the expected result. For a bug, capture
 
 ## Delivery
 
+For each essential outcome, identify the observable result, run the relevant check on the final revision and compare the actual result with the expectation. Use the current host's available tools and project commands. If a browser, model, or service is unavailable, state the specific behavior still unverified. Keep the workflow usable in Codex, Claude Code and Antigravity without relying on another agent's commands or configuration.
+
 Lead with what the user can do. Report the measured change, what stayed protected and any unresolved risk in plain language. Group related checks, give the status of each applicable aspect and identify unverified paths. Distinguish walkthroughs, automated checks and observations from actual users. Claim a comparative improvement only with comparable evidence.

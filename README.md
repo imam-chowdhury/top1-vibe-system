@@ -25,6 +25,12 @@ Node.js 22.20 বা পরের সংস্করণ এবং npx থাক�
 
 Install শেষে target project-এ নতুন agent session খোলো। Global install যাচাই করতে terminal-এ `npx skills list -g` চালিয়ে `top1-vibe-system` খোঁজো। অন্য coding agent-এর জন্য CLI-র সমর্থিত identifier দিয়ে `-a`-এর মান বদলাও, অথবা উপরের repo prompt ব্যবহার করো। [CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
+## একই কাজ তিনটি agent-এ
+
+Codex-এ `$top1-vibe-system`, VS Code-এর Claude Code extension-এ `/top1-vibe-system` এবং Antigravity IDE-তে `top1-vibe-system skill ব্যবহার করো` দিয়ে শুরু করো। তিনটিতেই একই পাঁচটি ফাইল লাগে। Agent-এর নিজস্ব model ও tools দিয়েই কাজ চলবে।
+
+নতুন session-এ পরীক্ষা করতে বলো, “এই skill-এর METHODS.md থেকে AI API বাছাইয়ের নিয়ম আর QA_CHECKLIST.md থেকে retry যাচাইয়ের নিয়ম নিজের ভাষায় বলো। কোনো file বদলাবে না।” কোন guide পড়তে ব্যর্থ হলে উপরের পাঁচটি file একই skill folder-এ আছে কি না দেখো।
+
 ## কোন কাজে কী বলবে
 
 Existing app-এর কোন জায়গা আগে বদলাবে বুঝতে না পারলে Codex-এ এই এক লাইন দিয়ে শুরু করো।
