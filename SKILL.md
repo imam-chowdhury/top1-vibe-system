@@ -17,7 +17,7 @@ For a broad request such as “make this app easier to use”, infer the primary
 
 Before implementation, choose one observable success measure and one outcome to protect. For example, reduce repeated entry during checkout while keeping the full order total visible before payment. Use the [design rules](DESIGN_RULES.md) to compare options. For a focused fix, capture the expected behavior directly in a test or work note.
 
-For changes involving protected data, permissions, payments or actions taken by AI, apply the [data and access guidance](METHODS.md#data-and-access) before coding and the corresponding [QA checks](QA_CHECKLIST.md#data-and-access-checks) before delivery. Scale the work to the affected journey.
+For changes involving protected data, permissions, payments or actions taken by AI, apply the [data and access guidance](METHODS.md#data-and-access) before coding. Use the [QA checklist](QA_CHECKLIST.md) for evidence before delivery. Scale checks to what changed and what could regress.
 
 ## Quality bar for every delivery
 
@@ -26,10 +26,10 @@ A top result is one where the user's task succeeds reliably. More features do no
 | Aspect | Bar |
 | --- | --- |
 | Product | The requested journey completes with real or representative data. Trace the result to the project PRD or, for a focused fix, the requested behavior. |
-| Design | The next step or central content is easy to find with realistic data. For responsive web work, inspect the rendered result at 390px, 768px and 1440px. For other platforms, use their target devices and input methods. |
+| Design | The next step or central content is easy to find with realistic data. Verify on the devices and breakpoints affected by the change. |
 | Accessibility | Test relevant [WCAG 2.2](https://www.w3.org/TR/WCAG22/) A and AA criteria for the journey, including keyboard access, focus and accessible names. Check normal text at 4.5:1 and large text at 3:1 where applicable. Respect reduced motion. Report the criteria tested and reserve a conformance claim for a full assessment. |
 | Performance | Evaluate web LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile of real visits, separately for mobile and desktop. Before field data exists, report reproducible lab measurements with device and conditions, and leave field status unverified. For native apps, measure relevant startup and frame metrics. |
-| Security and privacy | Authorization and validation happen on the server. Secrets stay out of client bundles, logs and errors. Shipped dependencies have no known high or critical advisories, or there is a recorded exception. |
+| Security and privacy | Enforce access and validation at the trusted boundary. Keep secrets out of client bundles, logs and errors. For release changes, establish dependency audit coverage and resolve or document applicable findings. |
 | Data integrity | Writes survive reload, failure and retry without loss or duplicates. Schema changes are reversible or backed up first. |
 | Code | Build, type, lint and test commands pass. Each fixed bug gets a regression test where coverage would miss it. No dead code or unused dependency is added. |
 | Operations | Setup runs from a clean clone with documented steps. Required environment variables are listed without values. Production errors are observable and the release has a rollback path. |
@@ -87,6 +87,6 @@ Identify the affected journey and define the expected result. For a bug, capture
 
 ## Delivery
 
-For each essential outcome, identify the observable result, run the relevant check on the final revision and compare the actual result with the expectation. Use the current host's available tools and project commands. If a browser, model, or service is unavailable, state the specific behavior still unverified. Keep the workflow usable in Codex, Claude Code and Antigravity without relying on another agent's commands or configuration.
+For each essential outcome, run a check through the normal entry point on the final revision. Use the project's commands and the current host's tools. Keep the workflow portable across Codex, Claude Code and Antigravity.
 
 Lead with what the user can do. Report the measured change, what stayed protected and any unresolved risk in plain language. Group related checks, give the status of each applicable aspect and identify unverified paths. Distinguish walkthroughs, automated checks and observations from actual users. Claim a comparative improvement only with comparable evidence.

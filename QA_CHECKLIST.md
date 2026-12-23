@@ -1,23 +1,18 @@
 # QA Checklist
 
-- [ ] Open the app at desktop and mobile widths. Check navigation, primary actions, dialogs, clipping, overflow, and content reflow.
-- [ ] Scan each view for a clear heading, reading order, and dominant action. Remove decorative elements that compete with them.
-- [ ] Compare spacing, alignment, typography, and component variants across views. Check realistic long labels and dense data.
-- [ ] Inspect accent use, border weights, shadows, gradients, and loading indicators against the design rules.
-- [ ] Exercise hover, focus, pressed, and disabled states. Verify visible keyboard focus, logical tab order, accessible labels, sufficient contrast, and reduced motion.
-- [ ] Exercise loading, empty, error, and success states. Verify that recovery actions work.
-- [ ] Run the main user flows end to end. In a redesign, compare their behavior against the pre-change app.
-- [ ] Rank the five most consequential visual flaws by user impact. If fewer are reproducible, report the ones observed. Record the affected view, viewport, and fix for each.
-- [ ] Replay the same task after the fix at the relevant sizes. Record the observed result and whether the protected outcome held. For example, count repeated fields and check that the price remains visible. Use actual participants to measure unaided completion. When only a walkthrough is possible, report what the walkthrough establishes.
+## Interface checks
+
+- [ ] Review the changed screens with realistic content where the layout or controls change. Check hierarchy, reflow, clipping and consistency with the design rules. Fix observed issues in order of user impact.
+- [ ] Verify applicable [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/). For changed dialogs and sticky UI, test whether focused controls stay visible and focus returns appropriately. For new touch controls, check target size or applicable spacing exceptions. Exercise keyboard, zoom, and reduced motion where relevant.
+- [ ] Exercise applicable loading, empty, error and success states. Check that input and progress survive recoverable failures.
+- [ ] For redesigns, replay the same task and compare the agreed measure and protected outcome. Label agent walkthroughs and participant observations separately.
 
 ## Engineering checks
 
 Select checks by the flows and data the change touches. For a new app, review the full list for applicability.
 
 - [ ] Run the project's relevant build, type, lint, and test commands. Open the affected route and inspect runtime errors and failed requests.
-- [ ] For UI changes, sample 390px, 768px, and 1440px widths. Complete the primary journey using only the keyboard. Check accessible names, focus after a dialog closes, and readability at 200% zoom.
-- [ ] For writes, verify the saved result after reload. Exercise a failed request and retry. Check duplicate submission where the action can create a second record or charge.
-- [ ] For performance-sensitive changes, measure the affected journey with representative data. Record the device or throttling setting and the observed bottleneck. Recheck under the same conditions after a fix.
+- [ ] For performance-sensitive changes, compare the same journey on a production build with fixed data, device and network conditions. Record cold and warm runs if caching changes. Use a lab interaction trace for diagnosis and field data for the production INP target. [Web Vitals](https://web.dev/articles/vitals)
 - [ ] For public pages intended for discovery, check page titles, meaningful headings, links, and indexability. For deployment changes, verify configuration and the production build in an authorized preview environment.
 - [ ] Record the actual command, viewport, or scenario and result. Distinguish observed passes, failures, and checks that could not run.
 
@@ -35,7 +30,7 @@ Use authorized test fixtures for the operations affected by the change.
 Apply these when the work will be deployed or handed to someone else to run.
 
 - [ ] From a clean clone, follow the documented setup and run the production build. List the required environment variables in an example file that contains no values.
-- [ ] One command or CI job runs the build, type, lint and test checks. Record whether it passed.
+- [ ] Run the applicable project checks locally or in existing CI. Identify any missing checks that affect release confidence.
 - [ ] Run the ecosystem's dependency audit, such as `npm audit --omit=dev`. Resolve high and critical advisories in shipped code or record why each one is not exploitable.
 - [ ] Unhandled production errors reach a log or error tracker that leaves out sensitive values. Trigger one test error in preview to confirm it.
 - [ ] Rehearse migration recovery in preview with representative data. Before an authorized destructive migration, verify a recoverable backup of the actual target and its restore procedure.

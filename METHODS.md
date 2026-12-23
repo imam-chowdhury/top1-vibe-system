@@ -10,6 +10,8 @@ Collect the minimum required fields. Define which fields may enter responses, an
 
 Treat AI-generated actions as proposals. Validate the requested operation against the current user's permissions and the allowed inputs before execution. For consequential actions such as sending a message or making a purchase, show the actual recipient, content or amount and require the relevant authorization. Protect repeatable writes with an idempotency key or equivalent transaction constraint.
 
+For changed authentication, authorization, or sensitive data handling in server-backed apps, map the change to the relevant [OWASP ASVS requirements](https://asvs.owasp.org/). Verify the intended permission policy with project tests and synthetic fixtures. Treat retrieved content and model output as untrusted data. Keep credentials and sensitive fields outside model context unless the authorized task requires the fields.
+
 ## Find and apply specialist methods
 
 For a consequential design or engineering choice, name the decision before searching. Inspect the host's available skills and MCP capabilities. If the local catalog leaves a gap or plausible approaches differ, look up maintained upstream sources for that specific problem when browsing is available. The following are starting points. Extend the search to the actual platform and domain.
@@ -41,12 +43,12 @@ Verify license coverage at the chosen revision, including separate terms for fon
 
 Use the engineering time saved to improve one product-specific interaction. Identify a moment where the user waits, repeats work or makes a costly mistake. Prototype an improvement with realistic content and compare completion steps, elapsed time or errors with the baseline. Preserve the design that improves the user's outcome.
 
-For apps that call paid AI services, keep provider secrets server-side, restrict access per user, bound input and output sizes, and cap retries and usage. Test the quota-exhausted path and measure token usage and latency on a representative request before making cost claims.
-
 ## Select a current AI API for the workload
 
 When adding or upgrading an AI integration, define a representative task and its required output, language, modalities, latency, budget and data-handling constraints. Compare the existing integration with suitable direct APIs or a gateway using current official sources: [Gemini models](https://ai.google.dev/gemini-api/docs/models), [OpenAI models](https://platform.openai.com/docs/models), and [OpenRouter provider routing](https://openrouter.ai/docs/guides/routing/provider-selection). For a gateway, check both the model and the eligible upstream providers, including fallback privacy and feature support.
 
 Verify the exact model ID, supported endpoint, SDK compatibility, pricing, account or regional availability, and deprecation status before implementation. Prefer a supported stable release for production. Record the decision date, source links and any unverified constraint. Keep the selected model configurable. Recheck on upgrade or retirement and compare against the working baseline before switching.
 
-Where authorized credentials are available, test shortlisted options on the same small set of representative inputs, including a difficult example. Compare usable output, latency and cost per successful task. Choose the simplest eligible option meeting the quality target within budget. Without live access, document a provisional choice and the acceptance test still needed.
+Define success before comparing providers. With authorized access, use the same representative fixtures, including a difficult case, and check schema validity, task correctness and timeout or quota behavior. Record end-to-end latency and total cost per successful task including retries. Prefer stable model IDs for reproducibility where supported. Restrict gateway routing to providers that meet the required capabilities and retention policy, including fallbacks. Verify the retirement path in the provider's current documentation. [Evaluation guidance](https://platform.openai.com/docs/guides/evaluation-best-practices) · [Gemini deprecations](https://ai.google.dev/gemini-api/docs/deprecations)
+
+Keep provider secrets at the trusted backend. Cap per-user usage, input, output and retries. Reduce irrelevant context first while retaining requirements and evidence. Where supported, reuse a stable prompt prefix and measure cache hits and billed usage. Compare cost and latency against task success on the same fixtures before adopting compression or lower-cost routing. Document provisional choices when live tests are unavailable. [Prompt caching](https://platform.openai.com/docs/guides/prompt-caching)
