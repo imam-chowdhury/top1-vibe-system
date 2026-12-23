@@ -2,13 +2,27 @@
 
 Read the section that matches the decision in front of you. [SKILL.md](SKILL.md) holds the core workflow.
 
+## Measure the outcome
+
+Define the value a person actually receives. For a completion rate, divide distinct eligible starts that reach a confirmed result by all eligible starts in the same cohort and time window. Count retries once. Record a baseline, a guardrail such as cancellations, and what result would change the decision. For recurring products, check whether people repeat the valuable action at the natural interval. Use existing, authorized, minimal data. If no baseline exists, specify how to collect it and leave impact unknown.
+
+## Reliability and rollout
+
+Apply only the parts affected. Start with the existing deployable unit. Add infrastructure when a measured limit, isolation requirement or recovery objective warrants it.
+
+1. **Size the busy interval.** Convert volume and duration to requests per second. State assumptions about bursts, successful writes and downstream calls per write. Compare demand to each relevant limit. Estimate backlog growth as excess work per second × duration and drain time from spare capacity. Check cost per completed task including retries against any budget. Label estimates and verify with a bounded test in an authorized isolated environment.
+2. **Protect the result.** State the business rule that must survive competing requests. Enforce it atomically at the authoritative store, such as a unique constraint or conditional write. Handle a losing request with a useful next choice. Separately, give retries of the same intent a stable, scoped key and reconcile a lost response with the stored outcome.
+3. **Contain dependency failures.** Decide which calls must finish before success. For deferred effects, atomically persist work with the change when delivery matters. Track delivery independently. Bound timeouts, queue size and attempts. Retry transient failures at one layer with backoff and jitter. Deduplicate delivery or reconcile ambiguous outcomes before resending. Surface exhausted work for recovery.
+4. **Roll out safely.** Pick a user-visible target, observation window, stop threshold and responsible operator. Use privacy-safe traffic, latency, errors and saturation signals. For schema changes, add compatible fields first, backfill and verify, then switch readers. Keep the previous version usable through the rollback window. Defer irreversible cleanup.
+5. **Plan recovery.** Establish tolerable data loss and downtime. Compare backup frequency with the loss limit and run the [recovery checks](QA_CHECKLIST.md#release-and-operations). If targets are unknown, report the measured limits or the missing evidence. Distinguish reverting code from restoring data.
+
 ## Data and access
 
 For each affected operation, identify the actor, the record, the permitted action and the trusted boundary that enforces it. Reuse the platform's identity and authorization mechanisms. For server-backed work, derive identity from the authenticated session, enforce ownership or tenant membership and permissions on every request, and deny access by default. For local-only work, use platform storage protections appropriate to the data. [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 
 Collect the minimum required fields. Define which fields may enter responses, analytics, logs and third-party requests. Use synthetic data for examples and test fixtures. Validate incoming values at the trusted boundary and use platform-supported parameterized queries and context-appropriate output encoding.
 
-Treat AI-generated actions as proposals. Validate the requested operation against the current user's permissions and the allowed inputs before execution. For consequential actions such as sending a message or making a purchase, show the actual recipient, content or amount and require the relevant authorization. Protect repeatable writes with an idempotency key or equivalent transaction constraint.
+Treat AI-generated actions as proposals. Validate the requested operation against the current user's permissions and the allowed inputs before execution. For consequential actions such as sending a message or making a purchase, show the actual recipient, content or amount and require the relevant authorization.
 
 For changed authentication, authorization, or sensitive data handling in server-backed apps, map the change to the relevant [OWASP ASVS requirements](https://asvs.owasp.org/). Verify the intended permission policy with project tests and synthetic fixtures. Treat retrieved content and model output as untrusted data. Keep credentials and sensitive fields outside model context unless the authorized task requires the fields.
 

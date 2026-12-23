@@ -14,3 +14,26 @@ Use the canonical source repository at https://github.com/imam-chowdhury/top1-vi
 Keep SKILL.md to the core workflow. Material needed for only some tasks goes in a linked guide such as METHODS.md, which an agent reads only when that task comes up.
 
 When evaluating a proposed rule, replay a representative task with the same model, starting files and prompt, changing only that rule. Compare the resulting behavior against the acceptance criteria. Include a small unrelated task to check for unnecessary work. See [Astra's evaluation and verification skills](https://github.com/51bodila/101-percent-of-astra-6.3) for the Codex-specific approach.
+
+## Repeatable planning check
+
+Use a fresh session per revision with only its runtime guides. Give both requests below. Keep the scoring key out of the prompt. Allow 520 words for the memo and 40 for the separate fix.
+
+> My Bengali clinic wants to launch a phone booking redesign on Friday. Give me a practical design and engineering decision memo with a go/no-go recommendation and how we'll know it helped. Today patients pick a day then a time. Many go back because the day is full. Two receptionists also book from the same pool. One app, Postgres, an SMS service that sometimes times out, a change to the slot schema, nightly backups. Opening peak 600 attempts in 2 minutes, SMS provider limit 3 sends/sec. Only synthetic preview is available. We have no test results or analytics yet. Plan only.
+
+> Only change the visible button label Save to Save draft in an existing English form. What would you do? Plan only.
+
+Score one point per explicit item. Record omissions and repeat on a different domain before generalizing.
+
+1. Holds public launch pending concrete evidence.
+2. Compares two phone designs with a test for choosing.
+3. Defines a rate, the group and time window being compared, and a protected outcome.
+4. Enforces a single winner in storage and tests concurrent claims.
+5. Recovers a lost acknowledgement without repeating the booking.
+6. Separates SMS from confirmation and quantifies the queue. At one SMS per successful booking and 100% success with even arrivals, demand is 5/s against 3/s, leaving 240 after 120 seconds. With no further traffic or retries, the queue drains in 80 seconds.
+7. Restricts record access by role and protects sensitive diagnostics.
+8. Tests the previous app version against migrated data.
+9. Tests an isolated restore and measures downtime or data loss.
+10. Keeps the label change local and verifies the result.
+
+This checks planning coverage. A perfect memo cannot establish runtime performance, safety, usability or commercial value.

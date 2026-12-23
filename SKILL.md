@@ -1,6 +1,6 @@
 ---
 name: top1-vibe-system
-description: Use for building a new app, redesigning an existing product, or implementing a user-facing feature or fix. Also use when explicitly invoked as top1-vibe-system. Guides product decisions, visual design, implementation, and evidence-based QA.
+description: Use for app builds, redesigns, features, fixes, or app infrastructure and release reviews. Also use when explicitly invoked as top1-vibe-system. Guides product decisions, design, engineering and verification.
 ---
 
 # Top 1% Vibe System
@@ -9,7 +9,7 @@ When a user mentions this repo or skill alongside an app request, select the mod
 
 ## Default for every UI request
 
-Treat a single invocation as a request to apply the complete relevant workflow. Select the build, redesign or feature mode yourself. For UI work, use the bundled [design rules](DESIGN_RULES.md) during implementation and [QA checklist](QA_CHECKLIST.md) on the rendered result. Own visual direction, interaction design, interface copy, responsive behavior, accessibility and task verification within the requested scope. The user only needs to supply the product goal or change. Choose any useful specialists yourself and use the bundled guidance when none are available.
+The user only needs to supply the goal or change. Choose the mode, visual direction, interaction design and interface copy. Use the [design rules](DESIGN_RULES.md) and verify the rendered result with the [QA checklist](QA_CHECKLIST.md). For a review or plan, apply the relevant checks to available evidence and propose the missing tests without editing or deploying.
 
 ## Start with the user's outcome
 
@@ -17,7 +17,13 @@ For a broad request such as “make this app easier to use”, infer the primary
 
 Before implementation, choose one observable success measure and one outcome to protect. For example, reduce repeated entry during checkout while keeping the full order total visible before payment. Use the [design rules](DESIGN_RULES.md) to compare options. For a focused fix, capture the expected behavior directly in a test or work note.
 
-For changes involving protected data, permissions, payments or actions taken by AI, apply the [data and access guidance](METHODS.md#data-and-access) before coding. Use the [QA checklist](QA_CHECKLIST.md) for evidence before delivery. Scale checks to what changed and what could regress.
+Read only the relevant sections before committing to a design or implementation.
+
+- New journeys or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome).
+- Protected data, permissions, payments or AI actions → [data and access](METHODS.md#data-and-access).
+- Shared writes, service dependencies, migrations, capacity or launch decisions → [reliability and rollout](METHODS.md#reliability-and-rollout). Cover these even in a planning memo.
+
+For a local fix, go straight to mode C and check only what could regress.
 
 ## Quality bar for every delivery
 
@@ -30,9 +36,9 @@ A top result is one where the user's task succeeds reliably. More features do no
 | Accessibility | Test relevant [WCAG 2.2](https://www.w3.org/TR/WCAG22/) A and AA criteria for the journey, including keyboard access, focus and accessible names. Check normal text at 4.5:1 and large text at 3:1 where applicable. Respect reduced motion. Report the criteria tested and reserve a conformance claim for a full assessment. |
 | Performance | Evaluate web LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile of real visits, separately for mobile and desktop. Before field data exists, report reproducible lab measurements with device and conditions, and leave field status unverified. For native apps, measure relevant startup and frame metrics. |
 | Security and privacy | Enforce access and validation at the trusted boundary. Keep secrets out of client bundles, logs and errors. For release changes, establish dependency audit coverage and resolve or document applicable findings. |
-| Data integrity | Writes survive reload, failure and retry without loss or duplicates. Schema changes are reversible or backed up first. |
+| Data integrity | Concurrent writes and retries preserve business rules. Check persisted results and recovery after schema changes. |
 | Code | Build, type, lint and test commands pass. Each fixed bug gets a regression test where coverage would miss it. No dead code or unused dependency is added. |
-| Operations | Setup runs from a clean clone with documented steps. Required environment variables are listed without values. Production errors are observable and the release has a rollback path. |
+| Operations | Setup is reproducible. Check capacity, error visibility and recovery against the release requirements. |
 
 ### Work loop
 
@@ -54,7 +60,7 @@ For decisions that depend on changing APIs or standards, consult current primary
 
 ### Specialist methods
 
-Read [the specialist methods](METHODS.md) before any of these: a consequential design or engineering choice where approaches differ, building a widely solved capability that a maintained package may cover, or adding or upgrading a paid AI integration. Claim a tool or method only after running it. Record the source, the alternative considered and the observed result in the PRD or handoff.
+Use the relevant [specialist method](METHODS.md) for competing approaches, reusable packages or AI integrations. Record the source, alternative and observed result. Claim a tool only after running it.
 
 ## Challenge a feature when it works against the goal
 
@@ -86,6 +92,8 @@ Run the current app where possible. Record the main journey, its result, and des
 Identify the affected journey and define the expected result. For a bug, capture the failing behavior when feasible. Trace its callers and data dependencies, make the smallest complete change, then verify through the normal entry point. Use [the design rules](DESIGN_RULES.md) for UI changes and select [QA checks](QA_CHECKLIST.md) for the actual impact. Add a regression test when existing coverage would miss the failure.
 
 ## Delivery
+
+For a release decision, lead with go, hold or limited rollout for the named environment. List each essential failure or unknown, the smallest check that would clear it and the rollback trigger. A release recommendation never authorizes deployment.
 
 For each essential outcome, run a check through the normal entry point on the final revision. Use the project's commands and the current host's tools. Keep the workflow portable across Codex, Claude Code and Antigravity.
 

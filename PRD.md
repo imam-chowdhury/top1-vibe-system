@@ -8,7 +8,7 @@ Use this structure for a new build or redesign. The agent fills it from the brie
 - What are they trying to finish?
 - What observable outcome means they succeeded?
 - What friction or workaround exists today? Record the evidence or label the assumption.
-- Which measure will show improvement, what is the baseline if known, and what must stay protected?
+- Which users, success event, comparison period and guardrail define improvement? Record any baseline and the result that would change the decision.
 
 ## Design direction
 
@@ -34,5 +34,11 @@ Identify the current screen or route, the observed friction, and the journey to 
 - For sensitive flows, identify who may view or change each record, what data leaves the app, and how long it is needed.
 - Data source, ownership, persistence, and external dependencies where relevant
 - Important failure case and recovery behavior
-- Hosting, error monitoring and rollback path for the release
 - Explicit exclusions or unresolved assumptions
+
+## Release risks (only where relevant)
+
+- Which rule must hold even if two requests race or a response is lost?
+- What peak volume, service limit or spending cap constrains the design? Label estimates.
+- Who watches which signal, for how long, and when should rollout stop?
+- How will the previous version work with new data? What data loss and downtime are tolerable, and how will recovery be demonstrated?
