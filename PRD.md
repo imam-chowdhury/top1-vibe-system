@@ -7,6 +7,8 @@ Use this structure for a new build or redesign. The agent fills it from the brie
 - Who uses this and in what situation?
 - What are they trying to finish?
 - What observable outcome means they succeeded?
+- What friction or workaround exists today? Record the evidence or label the assumption.
+- Which measure will show improvement, what is the baseline if known, and what must stay protected?
 
 ## Design direction
 
@@ -29,7 +31,7 @@ Identify the current screen or route, the observed friction, and the journey to 
 ## Implementation constraints
 
 - Selected platform and stack, what already exists, and why any addition is needed
-
+- For sensitive flows, identify who may view or change each record, what data leaves the app, and how long it is needed.
 - Data source, ownership, persistence, and external dependencies where relevant
 - Important failure case and recovery behavior
 - Hosting, error monitoring and rollback path for the release

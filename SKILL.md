@@ -11,6 +11,14 @@ When a user mentions this repo or skill alongside an app request, select the mod
 
 Treat a single invocation as a request to apply the complete relevant workflow. Select the build, redesign or feature mode yourself. For UI work, use the bundled [design rules](DESIGN_RULES.md) during implementation and [QA checklist](QA_CHECKLIST.md) on the rendered result. Own visual direction, interaction design, interface copy, responsive behavior, accessibility and task verification within the requested scope. The user only needs to supply the product goal or change. Choose any useful specialists yourself and use the bundled guidance when none are available.
 
+## Start with the user's outcome
+
+For a broad request such as “make this app easier to use”, infer the primary journey from the product, trace it in the current app where possible, and choose the most consequential friction within scope. Use existing feedback or observations when available. Label inferred pain points as hypotheses. For a new product, start with the task people need to complete and their current workaround.
+
+Before implementation, choose one observable success measure and one outcome to protect. For example, reduce repeated entry during checkout while keeping the full order total visible before payment. Use the [design rules](DESIGN_RULES.md) to compare options. For a focused fix, capture the expected behavior directly in a test or work note.
+
+For changes involving protected data, permissions, payments or actions taken by AI, apply the [data and access guidance](METHODS.md#data-and-access) before coding and the corresponding [QA checks](QA_CHECKLIST.md#data-and-access-checks) before delivery. Scale the work to the affected journey.
+
 ## Quality bar for every delivery
 
 A top result is one where the user's task succeeds reliably. More features do not make it better. Before handoff, each applicable aspect meets its bar or is reported as an open gap with the missing evidence.
@@ -18,7 +26,7 @@ A top result is one where the user's task succeeds reliably. More features do no
 | Aspect | Bar |
 | --- | --- |
 | Product | The requested journey completes with real or representative data. Trace the result to the project PRD or, for a focused fix, the requested behavior. |
-| Design | One dominant action per view, realistic content, and a passed rendered critique from [the design rules](DESIGN_RULES.md) at 390px, 768px and 1440px. |
+| Design | The next step or central content is easy to find with realistic data. For responsive web work, inspect the rendered result at 390px, 768px and 1440px. For other platforms, use their target devices and input methods. |
 | Accessibility | Test relevant [WCAG 2.2](https://www.w3.org/TR/WCAG22/) A and AA criteria for the journey, including keyboard access, focus and accessible names. Check normal text at 4.5:1 and large text at 3:1 where applicable. Respect reduced motion. Report the criteria tested and reserve a conformance claim for a full assessment. |
 | Performance | Evaluate web LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile of real visits, separately for mobile and desktop. Before field data exists, report reproducible lab measurements with device and conditions, and leave field status unverified. For native apps, measure relevant startup and frame metrics. |
 | Security and privacy | Authorization and validation happen on the server. Secrets stay out of client bundles, logs and errors. Shipped dependencies have no known high or critical advisories, or there is a recorded exception. |
@@ -79,4 +87,4 @@ Identify the affected journey and define the expected result. For a bug, capture
 
 ## Delivery
 
-State what the user can now do, which checks ran and their results, the status of each applicable quality-bar aspect, and any remaining limitation. Support visual conclusions with rendered observations and performance claims with measurements. When a service, device, or credential is unavailable, identify the unverified path and report what you could exercise locally.
+Lead with what the user can do. Report the measured change, what stayed protected and any unresolved risk in plain language. Group related checks, give the status of each applicable aspect and identify unverified paths. Distinguish walkthroughs, automated checks and observations from actual users. Claim a comparative improvement only with comparable evidence.

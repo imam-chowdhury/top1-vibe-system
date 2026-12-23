@@ -18,7 +18,11 @@
 
 ## Choose a direction before styling
 
-Identify the audience, the first decision the screen must support, and the content that deserves attention. For a new visual identity or major redesign, sketch two plausible compositions with the same real content. Compare reading order, legibility, brand fit, and task completion at phone width. Carry the stronger direction into the shell. For a small fix, use the established system.
+Identify the audience, the first decision the screen must support, and the content that deserves attention. For a new visual identity or major redesign, compare two approaches to the same task using identical representative content. Change how the decision works. For example, compare a calendar-first booking screen with a list of earliest available slots plus a date filter. Include both someone who wants the next opening and someone who needs a specific day.
+
+Render the key choice at the most constrained target size. Compare reading order, legibility, brand fit, repeated input, errors and recovery. Keep the approach that best supports the priority task while preserving important alternatives. If the result depends on user preference, mark it provisional and name the observation that would change the choice. For a small fix, use the established system.
+
+Before adding instructions, try removing an unnecessary decision, supplying an editable default or presenting the relevant information at the point of choice. Keep costs, privacy choices and consequences visible before commitment. Preserve entered values and the user's place when they go back or correct an error. Where appropriate, offer undo for reversible changes and a clear review step for costly or irreversible ones.
 
 Map the journey from entry through decision to completion and recovery. Name destinations and controls in the user's vocabulary. Test a first-time visit and a returning user's shortcut. In a Bengali interface, render actual Bengali labels, numerals and multiline text to catch font fallback, clipped marks and broken wrapping.
 

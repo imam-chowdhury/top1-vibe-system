@@ -27,6 +27,14 @@ Install শেষে target project-এ নতুন agent session খোলো�
 
 ## কোন কাজে কী বলবে
 
+Existing app-এর কোন জায়গা আগে বদলাবে বুঝতে না পারলে Codex-এ এই এক লাইন দিয়ে শুরু করো।
+
+```text
+$top1-vibe-system এই app-এর মূল কাজটা সহজ করো। কোথায় মানুষ আটকে যেতে পারেন সেটা দেখে সবচেয়ে জরুরি সমস্যাটা ঠিক করো। আগের ও পরের ফল আর প্রাসঙ্গিক data protection checks দেখাও।
+```
+
+যেমন, checkout-এ একই ঠিকানা দুবার লেখা কমালে agent দেখবে payment-এর আগে সম্পূর্ণ দাম এখনও দেখা যায় কি না। নিজের walkthrough আর ব্যবহারকারীর পরীক্ষার ফল আলাদা করে জানাবে।
+
 Agent কাজের scope অনুযায়ী product, design, accessibility, performance, security, data integrity, code ও release-এর ফল জানাবে। Specialist বাছাই বা AI API integration দরকার হলে METHODS.md পড়বে। Skill-এর নিজের update ও sync করার নির্দেশনা আছে [MAINTAINING.md](MAINTAINING.md)-তে।
 
 - **নতুন app** — “ছোট ক্লিনিকের রোগীরা যেন ফোন ছাড়াই খালি সময় দেখে booking করতে পারেন। PRD আর implementation তুমি বেছে নাও।”

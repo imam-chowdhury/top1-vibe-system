@@ -2,6 +2,14 @@
 
 Read the section that matches the decision in front of you. [SKILL.md](SKILL.md) holds the core workflow.
 
+## Data and access
+
+For each affected operation, identify the actor, the record, the permitted action and the trusted boundary that enforces it. Reuse the platform's identity and authorization mechanisms. For server-backed work, derive identity from the authenticated session, enforce ownership or tenant membership and permissions on every request, and deny access by default. For local-only work, use platform storage protections appropriate to the data. [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
+
+Collect the minimum required fields. Define which fields may enter responses, analytics, logs and third-party requests. Use synthetic data for examples and test fixtures. Validate incoming values at the trusted boundary and use platform-supported parameterized queries and context-appropriate output encoding.
+
+Treat AI-generated actions as proposals. Validate the requested operation against the current user's permissions and the allowed inputs before execution. For consequential actions such as sending a message or making a purchase, show the actual recipient, content or amount and require the relevant authorization. Protect repeatable writes with an idempotency key or equivalent transaction constraint.
+
 ## Find and apply specialist methods
 
 For a consequential design or engineering choice, name the decision before searching. Inspect the host's available skills and MCP capabilities. If the local catalog leaves a gap or plausible approaches differ, look up maintained upstream sources for that specific problem when browsing is available. The following are starting points. Extend the search to the actual platform and domain.
