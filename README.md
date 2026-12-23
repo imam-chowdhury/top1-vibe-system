@@ -41,7 +41,13 @@ $top1-vibe-system এই app-এর মূল কাজটা সহজ কর�
 
 যেমন, checkout-এ একই ঠিকানা দুবার লেখা কমালে agent দেখবে payment-এর আগে সম্পূর্ণ দাম এখনও দেখা যায় কি না। নিজের walkthrough আর ব্যবহারকারীর পরীক্ষার ফল আলাদা করে জানাবে।
 
-Agent কাজের scope অনুযায়ী product, design, accessibility, performance, security, data integrity, code ও release-এর ফল জানাবে। Specialist বাছাই বা AI API integration দরকার হলে METHODS.md পড়বে। Skill-এর নিজের update ও sync করার নির্দেশনা আছে [MAINTAINING.md](MAINTAINING.md)-তে।
+## Agent নিজে কীভাবে tool বাছবে
+
+Skill-এর নাম আর কাজটা বললেই হবে। প্রতিটি project-এ agent আগে দেখবে কোন tools ব্যবহার করা যায়। বড় handoff বা log থেকে তথ্য বের করতে Context Mode, সাধারণ terminal output ছোট করতে configured RTK, আর একাধিক module-এর সম্পর্ক বুঝতে হালনাগাদ Graphify graph ব্যবহার করবে। Code অকারণে জটিল হলে Ponytail-এর পদ্ধতিতে সহজ সমাধান খুঁজবে।
+
+ছোট fix সরাসরি source দেখে পরীক্ষা করবে। কোনো tool না থাকলে project-এর নিজস্ব search আর tests ব্যবহার করবে। Skill নিজে plugin install করে না। Headroom কেবল খরচের প্রমাণ ও উপযুক্ত অনুমতি থাকলে বিবেচনা করবে। [Tool বাছাইয়ের নিয়ম](METHODS.md#find-and-apply-specialist-methods) · [Skill update ও sync](MAINTAINING.md)
+
+## Prompt-এর উদাহরণ
 
 - **নতুন app** — “ছোট ক্লিনিকের রোগীরা যেন ফোন ছাড়াই খালি সময় দেখে booking করতে পারেন। PRD আর implementation তুমি বেছে নাও।”
 - **Redesign** — “বর্তমান booking flow ফোনে পরীক্ষা করো। কোথায় রোগী আটকে যান দেখাও, উন্নতি করো, তারপর একই কাজ আবার পরীক্ষা করো।”

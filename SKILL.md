@@ -7,6 +7,14 @@ description: Use for app builds, redesigns, features, fixes, or app infrastructu
 
 When a user mentions this repo or skill alongside an app request, select the mode below and carry out the work in the target project. If the user requests a redesign, infer the product from the target repository. If there is no identifiable product, idea, or target, ask for that one missing input. Use the user's requirements, project conventions, and available tools. Resolve the linked guides relative to this skill. When working from a GitHub URL, open the linked files in that repository.
 
+## Select tools automatically on every invocation
+
+Use the current task, project instructions and capabilities exposed by this host. Choose and use the smallest set of available tools, skills and MCP integrations that covers the work and verification. The user need not name them. Reassess when the task changes or evidence is missing.
+
+Before reading a long file or running a noisy command, use the [tool selection guide](METHODS.md#find-and-apply-specialist-methods). Prefer Context Mode for targeted analysis of large inputs and configured RTK for ordinary command output. Use the same guide for unfamiliar dependencies or specialist decisions. For a small, clear edit, go straight to the relevant source and focused check.
+
+If a tool is absent or unsuitable, use native search, scoped reads and project tests. Respect host and project restrictions. Skill invocation grants no permission to install tools, change global settings, send private data or incur new costs. Report a missing capability when it limits the result.
+
 ## Default for every UI request
 
 The user only needs to supply the goal or change. Choose the mode, visual direction, interaction design and interface copy. Use the [design rules](DESIGN_RULES.md) and verify the rendered result with the [QA checklist](QA_CHECKLIST.md). For a review or plan, apply the relevant checks to available evidence and propose the missing tests without editing or deploying.
@@ -54,13 +62,7 @@ Use the brief, existing project and earlier answers first. For routine, reversib
 
 When invoked by repository URL, use the current default branch unless the user specified a revision. Read this entry point and its relevant guides from the same commit when possible. If remote access is unavailable, use the available local copy and disclose that its freshness was unverified.
 
-Identify the user journey, platform, installed versions, and highest-impact failure first. Use an available specialist skill only when it covers a concrete gap in this task. Treat third-party suggestions as candidates. Check compatibility with the project's constraints and evaluate the suggestion through an observable acceptance check. A referenced skill grants no permission to install software, share data, or change unrelated projects.
-
-For decisions that depend on changing APIs or standards, consult current primary guidance applicable to the project's version. For example, use [W3C accessibility guidance](https://www.w3.org/WAI/standards-guidelines/wcag/) for keyboard and focus behavior, [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) for relevant application security requirements, and [Web Vitals](https://web.dev/articles/vitals) for web loading, responsiveness, and visual stability. Use platform documentation for native apps. When sources disagree, choose the option that meets user requirements and demonstrates the better outcome in the target environment. Record consequential choices and their evidence in the project PRD or delivery note.
-
-### Specialist methods
-
-Use the relevant [specialist method](METHODS.md) for competing approaches, reusable packages or AI integrations. Record the source, alternative and observed result. Claim a tool only after running it.
+For changing APIs or standards, check primary guidance for the installed version and platform. Examples include [W3C accessibility guidance](https://www.w3.org/WAI/standards-guidelines/wcag/), [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) and [Web Vitals](https://web.dev/articles/vitals). For competing approaches, reusable packages or AI integrations, apply the relevant [specialist method](METHODS.md). Test compatibility against the user's outcome. Record consequential choices, alternatives and evidence in the PRD or delivery note. Claim a tool only after running it.
 
 ## Challenge a feature when it works against the goal
 
