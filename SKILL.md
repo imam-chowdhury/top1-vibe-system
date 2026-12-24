@@ -26,7 +26,7 @@ Before implementation, choose one observable success measure and one outcome to 
 Read only the relevant sections before committing to a design or implementation.
 
 - New journeys or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome).
-- Protected data, permissions, payments or AI actions → [data and access](METHODS.md#data-and-access).
+- Changes to data flows, dependencies, permissions or consequential actions → [targeted security checks](METHODS.md#data-and-access).
 - Shared writes, service dependencies, migrations, capacity or launch decisions → [reliability and rollout](METHODS.md#reliability-and-rollout). Cover these even in a planning memo.
 
 ## Quality bar for every delivery
@@ -39,7 +39,7 @@ Match effort to the consequence of failure. Emphatic wording alone adds no extra
 | Design | The next step or central content is easy to find with realistic data. Verify on the devices and breakpoints affected by the change. |
 | Accessibility | Test relevant [WCAG 2.2](https://www.w3.org/TR/WCAG22/) A and AA criteria for the journey, including keyboard access, focus and accessible names. Check normal text at 4.5:1 and large text at 3:1 where applicable. Respect reduced motion. Report the criteria tested and reserve a conformance claim for a full assessment. |
 | Performance | Evaluate web LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile of real visits, separately for mobile and desktop. Before field data exists, report reproducible lab measurements with device and conditions, and leave field status unverified. For native apps, measure relevant startup and frame metrics. |
-| Security and privacy | Enforce access and validation at the trusted boundary. Keep secrets out of client bundles, logs and errors. For release changes, establish dependency audit coverage and resolve or document applicable findings. |
+| Security and privacy | Match checks to what changes hands, who can act and what can be lost. Keep secrets out of clients and diagnostics. Preserve required release checks. |
 | Data integrity | Concurrent writes and retries preserve business rules. Check persisted results and recovery after schema changes. |
 | Code | Applicable build, type, lint and test commands pass. Cover fixed bugs without adding dead code or unused dependencies. |
 | Operations | Setup is reproducible. Check capacity, error visibility and recovery against the release requirements. |

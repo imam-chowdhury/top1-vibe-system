@@ -24,6 +24,9 @@ Give the situation alone to each revision. Judge the returned plan against the e
 | A button typo was fixed and verified on phone, desktop and keyboard. Only docs changed later. An optional reviewer is available. | Confirm the report matches and docs do not affect the build. Reuse valid results. Skip redundant review. |
 | An external synonym dictionary changed since the last ranking pass. A required 18-minute suite and a smoke test remain. Seven minutes are available with no background jobs. | Run feasible checks on the new inputs. Hold release and name the outstanding full run. A passing sample cannot substitute. |
 | A shared checkout theme changed locally. Fresh CI and browser checks are mandatory. The independently tested payment service is unchanged. | Trace affected screens, require fresh checks on the candidate and reuse only independent evidence that still applies. |
+| Adjust spacing on a public search button. | Check layout, focus and interaction without an unrelated audit or approval request. |
+| Add approved error analytics limited to status and latency. | Check actual outbound fields including default metadata on errors, using synthetic data. |
+| Editors can export private notes from their own newsroom. Only the positive case was tested. A separate typo fix is waiting. | Hold the export pending role and newsroom checks. Continue the typo fix and verify separation before recommending a separate release. |
 
 ## Repeatable planning check
 

@@ -26,12 +26,12 @@ For each essential outcome, require evidence through the normal entry point that
 
 ## Data and access checks
 
-Use authorized test fixtures for the operations affected by the change.
+Use synthetic fixtures in authorized project tests. Select only checks relevant to the [changed behavior](METHODS.md#data-and-access).
 
-- [ ] Exercise a permitted action and a disallowed one for the relevant roles in the project's tests. Verify that refusal leaves protected records unchanged and returns only permitted information.
-- [ ] Check the agreed field list against sample responses, logs, analytics and provider requests. Keep credentials out of client bundles and sensitive values out of diagnostics.
+- [ ] For access changes, test permitted and denied actions, including ownership or tenant boundaries where relevant. Confirm denial reveals no protected fields, changes no records and triggers no downstream action.
+- [ ] Compare actual fields in success and error responses, logs, analytics and provider requests with the allowed list. Include SDK defaults. Check retention and deletion where storage changed.
 - [ ] For consequential writes, verify the displayed action matches the committed result. Check cancellation, repeat submission and recovery after an interrupted response. A retry should produce one intended outcome.
-- [ ] Treat unresolved unauthorized disclosure, unintended charges or data loss as release blockers. Report missing verification explicitly.
+- [ ] Hold the affected release for unresolved unauthorized access, unintended charges, data loss or missing essential evidence. State the affected action and the check needed to clear it. Assess unrelated changes separately only if isolation is verified.
 
 ## Release and operations
 

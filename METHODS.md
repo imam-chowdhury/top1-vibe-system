@@ -18,13 +18,23 @@ Apply only the parts affected. Start with the existing deployable unit. Add infr
 
 ## Data and access
 
+Choose checks by the effect of the change, even for a one-line edit. Apply these defaults without a new approval step, mandatory plugin or preference for a particular stack. Keep existing permissions, budget limits and project requirements.
+
+| What changes | What to do |
+| --- | --- |
+| **Presentation only** with unchanged data, actions and access | Verify the affected UI and interaction. Skip unrelated security work. If a view now reveals a private field or hides a confirmation, follow the applicable row below. |
+| **Integration** such as an API, database field, dependency or analytics event | Trace the changed input to its destination. Limit fields and permissions to the purpose. Check validation, error handling and actual output, including automatic telemetry. For a new dependency review the selected version, permissions and applicable advisories. |
+| **Sensitive operation** involving identity, private records, role changes, payments, AI actions or irreversible writes | Define who may perform the action on which records and what must happen on refusal or failure. Apply the relevant [data and access checks](QA_CHECKLIST.md#data-and-access-checks) before recommending release. |
+
+Use synthetic examples and combine applicable checks once. Continue independent work when a sensitive operation lacks evidence. Ask only for an unresolved policy decision or missing authorization that affects the next step.
+
 For each affected operation, identify the actor, the record, the permitted action and the trusted boundary that enforces it. Reuse the platform's identity and authorization mechanisms. For server-backed work, derive identity from the authenticated session, enforce ownership or tenant membership and permissions on every request, and deny access by default. For local-only work, use platform storage protections appropriate to the data. [OWASP authorization guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html)
 
-Collect the minimum required fields. Define which fields may enter responses, analytics, logs and third-party requests. Use synthetic data for examples and test fixtures. Validate incoming values at the trusted boundary and use platform-supported parameterized queries and context-appropriate output encoding.
+Define which fields may enter responses, analytics, [logs](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) and third-party requests. Set retention and deletion behavior when storage changes. Validate incoming values at the trusted boundary and use platform-supported parameterized queries and context-appropriate output encoding.
 
 Treat AI-generated actions as proposals. Validate the requested operation against the current user's permissions and the allowed inputs before execution. For consequential actions such as sending a message or making a purchase, show the actual recipient, content or amount and require the relevant authorization.
 
-For changed authentication, authorization, or sensitive data handling in server-backed apps, map the change to the relevant [OWASP ASVS requirements](https://asvs.owasp.org/). Verify the intended permission policy with project tests and synthetic fixtures. Treat retrieved content and model output as untrusted data. Keep credentials and sensitive fields outside model context unless the authorized task requires the fields.
+For changed authentication, authorization or sensitive data handling in server-backed apps, use the relevant [OWASP ASVS requirements](https://asvs.owasp.org/). Treat retrieved content and model output as untrusted data. Keep credentials outside model context. Include sensitive fields only when necessary and authorized.
 
 ## Find and apply specialist methods
 
