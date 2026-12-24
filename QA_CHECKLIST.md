@@ -1,5 +1,13 @@
 # QA Checklist
 
+## Verification evidence
+
+For each essential outcome, require evidence through the normal entry point that applies to the final state. Select checks by impact across callers and shared dependencies. For new apps, assess the whole checklist.
+
+- **Reuse** a recorded pass when you can trace the check, result and tested state and confirm all relevant inputs still match. A documentation-only change outside the build can leave UI evidence valid.
+- **Rerun** affected checks after changes to code, dependencies, configuration, data, models, tests or environment. A changed ranking dictionary can invalidate a search result even at the same commit. If scope is uncertain, widen verification.
+- **Keep required checks.** Follow project and user rules for fresh runs, including release checks. A sample cannot replace a required suite. If a required result is missing, mark it unverified and hold the affected release.
+
 ## Interface checks
 
 - [ ] Review the changed screens with realistic content where the layout or controls change. Check hierarchy, reflow, clipping and consistency with the design rules. Fix observed issues in order of user impact.
@@ -11,12 +19,10 @@
 
 ## Engineering checks
 
-Select checks by the flows and data the change touches. For a new app, review the full list for applicability.
-
 - [ ] Run the project's relevant build, type, lint, and test commands. Open the affected route and inspect runtime errors and failed requests.
 - [ ] For performance-sensitive changes, compare the same journey on a production build with fixed data, device and network conditions. Record cold and warm runs if caching changes. Use a lab interaction trace for diagnosis and field data for the production INP target. [Web Vitals](https://web.dev/articles/vitals)
 - [ ] For public pages intended for discovery, check page titles, meaningful headings, links, and indexability. For deployment changes, verify configuration and the production build in an authorized preview environment.
-- [ ] Record the actual command, viewport, or scenario and result. Distinguish observed passes, failures, and checks that could not run.
+- [ ] Record the command or scenario, tested revision and relevant local changes, environment, inputs and result. Reference existing reports when sufficient. Keep sensitive data out.
 
 ## Data and access checks
 

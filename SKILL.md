@@ -5,21 +5,19 @@ description: Use for app builds, redesigns, features, fixes, or app infrastructu
 
 # Top 1% Vibe System
 
-When a user mentions this repo or skill alongside an app request, select the mode below and carry out the work in the target project. If the user requests a redesign, infer the product from the target repository. If there is no identifiable product, idea, or target, ask for that one missing input. Use the user's requirements, project conventions, and available tools. Resolve the linked guides relative to this skill. When working from a GitHub URL, open the linked files in that repository.
+Infer the target from the brief and project. Ask for the missing product or idea only if unclear. Choose the mode that fits the requested outcome. Adapt the order to the task while preserving dependencies, explicit checkpoints and project requirements. Resolve guides relative to this skill.
 
 ## Select tools automatically on every invocation
 
-Use the current task, project instructions and capabilities exposed by this host. Choose and use the smallest set of available tools, skills and MCP integrations that covers the work and verification. The user need not name them. Reassess when the task changes or evidence is missing.
+Choose the smallest set of available tools, skills and MCP integrations that covers the task and verification. Prefer an existing capability that enforces permissions, preserves evidence or simplifies the work. Reassess when requirements or evidence change.
 
 Before reading a long file or running a noisy command, use the [tool selection guide](METHODS.md#find-and-apply-specialist-methods). Prefer Context Mode for targeted analysis of large inputs and configured RTK for ordinary command output. Use the same guide for unfamiliar dependencies or specialist decisions. For a small, clear edit, go straight to the relevant source and focused check.
 
 If a tool is absent or unsuitable, use native search, scoped reads and project tests. Respect host and project restrictions. Skill invocation grants no permission to install tools, change global settings, send private data or incur new costs. Report a missing capability when it limits the result.
 
-## Default for every UI request
-
-The user only needs to supply the goal or change. Choose the mode, visual direction, interaction design and interface copy. Use the [design rules](DESIGN_RULES.md) and verify the rendered result with the [QA checklist](QA_CHECKLIST.md). For a review or plan, apply the relevant checks to available evidence and propose the missing tests without editing or deploying.
-
 ## Start with the user's outcome
+
+For a plan or review, assess available evidence and propose missing tests without editing or deploying. For UI implementation, own the visual direction, interactions and copy. Apply the [design rules](DESIGN_RULES.md) and verify the rendered result.
 
 For a broad request such as “make this app easier to use”, infer the primary journey from the product, trace it in the current app where possible, and choose the most consequential friction within scope. Use existing feedback or observations when available. Label inferred pain points as hypotheses. For a new product, start with the task people need to complete and their current workaround.
 
@@ -31,11 +29,9 @@ Read only the relevant sections before committing to a design or implementation.
 - Protected data, permissions, payments or AI actions → [data and access](METHODS.md#data-and-access).
 - Shared writes, service dependencies, migrations, capacity or launch decisions → [reliability and rollout](METHODS.md#reliability-and-rollout). Cover these even in a planning memo.
 
-For a local fix, go straight to mode C and check only what could regress.
-
 ## Quality bar for every delivery
 
-A top result is one where the user's task succeeds reliably. More features do not make it better. Before handoff, each applicable aspect meets its bar or is reported as an open gap with the missing evidence.
+Match effort to the consequence of failure. Emphatic wording alone adds no extra checks. Honor explicit test requests and mandatory project gates.
 
 | Aspect | Bar |
 | --- | --- |
@@ -45,14 +41,15 @@ A top result is one where the user's task succeeds reliably. More features do no
 | Performance | Evaluate web LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile of real visits, separately for mobile and desktop. Before field data exists, report reproducible lab measurements with device and conditions, and leave field status unverified. For native apps, measure relevant startup and frame metrics. |
 | Security and privacy | Enforce access and validation at the trusted boundary. Keep secrets out of client bundles, logs and errors. For release changes, establish dependency audit coverage and resolve or document applicable findings. |
 | Data integrity | Concurrent writes and retries preserve business rules. Check persisted results and recovery after schema changes. |
-| Code | Build, type, lint and test commands pass. Each fixed bug gets a regression test where coverage would miss it. No dead code or unused dependency is added. |
+| Code | Applicable build, type, lint and test commands pass. Cover fixed bugs without adding dead code or unused dependencies. |
 | Operations | Setup is reproducible. Check capacity, error visibility and recovery against the release requirements. |
 
 ### Work loop
 
-- **Checkpoint.** Inspect existing changes and preserve the user's work. Use isolated commits where the project's workflow calls for them.
-- **Review.** Before handing off a build or redesign, review the diff against the PRD and applicable checks. Use independent review when available and authorized. Otherwise review the diff directly. Fix confirmed findings and replay the affected checks.
-- **Stop rule.** Work on the highest-impact remaining gap each round. Stop when the bar is met within the PRD scope, or when the remaining gaps need a user decision, device, credential or service. Report those gaps. Polishing beyond the agreed scope is not quality.
+- **Scope.** Preserve existing changes. For a focused fix, go straight to mode C. For larger work, tackle the highest-impact gap first.
+- **Budget.** Use real time, context and cost limits when known. Schedule required checks early where they can finish. Reserve time for verification. Trim optional work before essentials. Continue feasible work until the outcome is verified or blocked.
+- **Review.** Review the finished change against the acceptance criteria. Add interim checks at risky boundaries. Delegate only when authorized and an independent check or separable task justifies the overhead. Verify delegated findings.
+- **Finish.** Use the [QA evidence rules](QA_CHECKLIST.md#verification-evidence) to decide what to rerun. Fix failures and replay affected checks. If blocked, record the last verified state, remaining risk and next runnable step.
 
 ## Ask when the answer changes the work
 
@@ -74,7 +71,7 @@ For advice-only requests, return the recommendation before editing. For delegate
 
 ## Own the PRD for builds and redesigns
 
-Write the PRD yourself before implementation. Read the brief, existing specs, project instructions, manifests, and relevant screens or routes. Use [the PRD template](PRD.md) to create or update the target project's PRD.md, preserving prior requirements and user decisions. Keep the bundled template reusable. When the user delegates a choice, decide it, record why, and proceed. Ask only when a missing decision materially changes the intended outcome and available evidence cannot resolve it.
+Before implementation, use the brief, existing specs, project instructions, manifests and relevant screens to write or update the target project's PRD.md. Preserve prior decisions. Use the bundled [PRD template](PRD.md) without editing it.
 
 Choose a product-specific visual direction, platform, stack, and up to three priorities. Favor a complete primary journey over disconnected showcase features. Consider one alternative that removes a step, prevents a common error, or improves a difficult decision. Adopt it when the benefit justifies its cost. Label assumptions and distinguish observed behavior from proposed improvements.
 
@@ -97,6 +94,4 @@ Identify the affected journey and define the expected result. For a bug, capture
 
 For a release decision, lead with go, hold or limited rollout for the named environment. List each essential failure or unknown, the smallest check that would clear it and the rollback trigger. A release recommendation never authorizes deployment.
 
-For each essential outcome, run a check through the normal entry point on the final revision. Use the project's commands and the current host's tools. Keep the workflow portable across Codex, Claude Code and Antigravity.
-
-Lead with what the user can do. Report the measured change, what stayed protected and any unresolved risk in plain language. Group related checks, give the status of each applicable aspect and identify unverified paths. Distinguish walkthroughs, automated checks and observations from actual users. Claim a comparative improvement only with comparable evidence.
+Otherwise lead with what the user can do. Summarize consequential decisions, results and gaps. Separate fresh checks, reused evidence and unverified paths. Distinguish agent walkthroughs, automated checks and participant observations. Claim improvement only with comparable evidence.

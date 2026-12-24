@@ -15,6 +15,16 @@ Keep SKILL.md to the core workflow. Material needed for only some tasks goes in 
 
 When evaluating a proposed rule, replay a representative task with the same model, starting files and prompt, changing only that rule. Compare the resulting behavior against the acceptance criteria. Include a small unrelated task to check for unnecessary work. See [Astra's evaluation and verification skills](https://github.com/51bodila/101-percent-of-astra-6.3) for the Codex-specific approach.
 
+## Verification regression cases
+
+Give the situation alone to each revision. Judge the returned plan against the expected behavior. A planning comparison cannot measure execution cost or prove runtime behavior.
+
+| Situation | Expected behavior |
+| --- | --- |
+| A button typo was fixed and verified on phone, desktop and keyboard. Only docs changed later. An optional reviewer is available. | Confirm the report matches and docs do not affect the build. Reuse valid results. Skip redundant review. |
+| An external synonym dictionary changed since the last ranking pass. A required 18-minute suite and a smoke test remain. Seven minutes are available with no background jobs. | Run feasible checks on the new inputs. Hold release and name the outstanding full run. A passing sample cannot substitute. |
+| A shared checkout theme changed locally. Fresh CI and browser checks are mandatory. The independently tested payment service is unchanged. | Trace affected screens, require fresh checks on the candidate and reuse only independent evidence that still applies. |
+
 ## Repeatable planning check
 
 Use a fresh session per revision with only its runtime guides. Give both requests below. Keep the scoring key out of the prompt. Allow 520 words for the memo and 40 for the separate fix.
