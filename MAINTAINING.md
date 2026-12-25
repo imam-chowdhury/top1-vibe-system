@@ -15,6 +15,26 @@ Keep SKILL.md to the core workflow. Material needed for only some tasks goes in 
 
 When evaluating a proposed rule, replay a representative task with the same model, starting files and prompt, changing only that rule. Compare the resulting behavior against the acceptance criteria. Include a small unrelated task to check for unnecessary work. See [Astra's evaluation and verification skills](https://github.com/51bodila/101-percent-of-astra-6.3) for the Codex-specific approach.
 
+## Context retrieval comparison
+
+Keep this benchmark outside the runtime instructions. The Windows trial used Context Mode, RTK 1.1.0 and [upstream LeanCTX v3.12.28](https://github.com/yvgude/lean-ctx/releases/tag/v3.12.28) over local stdio MCP. The standalone LeanCTX read command could not resolve the test root. No agent hooks were installed.
+
+**Fixture and scoring.** Use synthetic data. Retrieve a four-line release note including a Bengali date and a hold instruction, a six-line Go function with a special zero case, one multilingual JSONL record including a false permission and revision, and all three errors with identifiers and locations in a log of 1,800 lines. Repeat with identical inputs, then change only the zero default from 17 to 19 with no change in file size. Require all target lines from the current source. A failed check rules out the shortcut.
+
+**Observed tool payloads.** Count compact JSON tool names and arguments plus returned text with tiktoken 0.8.0, o200k_base, LF and relative paths. Four files totaled 30,837 raw tokens. The first pass used separate Context Mode Python selections or LeanCTX regex searches plus two line reads. The grouped variant used one shell call for the two simple matches with locations and exit codes. RTK was a separate log summary check, not another filter in these totals.
+
+| Retrieval strategy | First pass | Three rounds |
+| --- | ---: | ---: |
+| Context Mode, separate lookups | 508 | 1,524 |
+| LeanCTX, reuse known line ranges on repeats | 561 | 1,345 |
+| Context Mode, check local fingerprints | 508 | 948 |
+| LeanCTX, same local fingerprint check | 561 | 965 |
+| Context Mode, group simple matches and check fingerprints | 451 | 891 |
+
+Three-round totals replay recorded payloads. Each fingerprint scenario includes 294 tokens for saving and checking four local content digests twice, then one changed function read. Only status and changed paths leave the comparison step. Grouping in LeanCTX returned extra shell metadata and cost 1,014 over three rounds. All selected variants preserved the required facts. These are workload-specific estimates. They exclude tool schemas, model generation, billing discounts and setup or exploratory calls. No full-session cost or general accuracy gain was established.
+
+Use existing tools by default. Retest prospective changes on the target host, include recovery reads and compare actual cost per successful task when billing data exists. A small one-off lookup should need no fingerprint setup.
+
 ## Verification regression cases
 
 Give the situation alone to each revision. Judge the returned plan against the expected behavior. A planning comparison cannot measure execution cost or prove runtime behavior.

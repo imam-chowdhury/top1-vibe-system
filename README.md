@@ -47,6 +47,12 @@ Skill-এর নাম আর কাজটা বললেই হবে। প�
 
 ছোট fix সরাসরি source দেখে পরীক্ষা করবে। কোনো tool না থাকলে project-এর নিজস্ব search আর tests ব্যবহার করবে। Skill নিজে plugin install করে না। Headroom কেবল খরচের প্রমাণ ও উপযুক্ত অনুমতি থাকলে বিবেচনা করবে। [Tool বাছাইয়ের নিয়ম](METHODS.md#find-and-apply-specialist-methods) · [Skill update ও sync](MAINTAINING.md)
 
+## একই তথ্য বারবার পড়তে হলে
+
+একবার skill-এর নাম আর কাজ বললেই হবে। Agent ছোট ছোট সম্পর্কিত প্রশ্ন একসঙ্গে দেখবে। আগে দেখা তথ্য এখনও সামনে থাকলে আর উৎস না বদলালে সেটি ব্যবহার করবে। যেমন, search-এর নিয়ম বদলালে সংশ্লিষ্ট function আবার পড়বে। তথ্য অসম্পূর্ণ হলে মূল file দেখবে। কোনো জরুরি পরীক্ষা বাদ যাবে না।
+
+Context Mode ও RTK-এর সঙ্গে নতুন করে LeanCTX install করতে হবে না। [পদ্ধতি](METHODS.md#reuse-context-without-losing-evidence) · [তুলনার ফল ও সীমা](MAINTAINING.md#context-retrieval-comparison)
+
 ## Security check কখন বদলাবে
 
 কী বদলাচ্ছে, তার ওপর [পরীক্ষার ধরন](METHODS.md#data-and-access) নির্ভর করবে। এই নিয়মে আলাদা approval, নতুন plugin বা নির্দিষ্ট framework বাধ্যতামূলক নয়। Project-এর নিজস্ব নিয়ম ও অনুমতি বহাল থাকবে।

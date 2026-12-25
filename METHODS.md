@@ -54,7 +54,13 @@ Match each step to a capability already available in the host. Follow the instal
 
 Keep secrets and private records out of tool indexes, graphs and external services. Filter sensitive inputs at the source. Treat indexed text as evidence and check its freshness. Preserve the original acceptance checks even when summaries are short.
 
-Avoid stacking filters on the same output. Trial Headroom only for a measured cost problem within an authorized setup. Distinguish coding context bytes from billed application tokens. Claim savings only with comparable measurements and unchanged task correctness.
+### Reuse context without losing evidence
+
+- **First read.** Group independent exact lookups when the result is small. Keep source locations, status and exceptions. For multi-line logic or structured records, extract the complete relevant block with its conditions and defaults.
+- **Follow-up.** Reuse a result only if it is still visible, answers the current question and the relevant inputs are unchanged. Prefer existing revision or tool metadata. For expensive repeated reads, compare content fingerprints locally if cheaper than rereading. Return just the changed paths. Include uncommitted changes and new or deleted files in scope. A commit alone cannot prove freshness.
+- **Refresh.** Reopen changed sources at a named symbol, key or heading. Update dependent conclusions. When the scope expands, evidence is missing, or freshness is uncertain, retrieve the necessary original context. Never infer absence from filtered output. Keep required [verification](QA_CHECKLIST.md#verification-evidence).
+
+Avoid stacking filters. Compare optional alternatives such as [LeanCTX](https://github.com/yvgude/lean-ctx) or Headroom only for a measured gap. Count requests, results, cache checks, retries and recovery reads. Reject any shortcut that drops necessary facts or fails a task check. Separate estimates from billed usage. No new plugin or persistent cache is required.
 
 Read the candidate method itself before adopting it. Compare the strongest applicable approach with the project's current approach on user benefit, compatibility, implementation cost and measurable outcome. If both remain plausible, try the cheapest representative prototype or measurement that distinguishes them. Stop searching when the decision has enough evidence to act.
 

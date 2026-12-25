@@ -11,7 +11,7 @@ Infer the target from the brief and project. Ask for the missing product or idea
 
 Choose the smallest set of available tools, skills and MCP integrations that covers the task and verification. Prefer an existing capability that enforces permissions, preserves evidence or simplifies the work. Reassess when requirements or evidence change.
 
-Before reading a long file or running a noisy command, use the [tool selection guide](METHODS.md#find-and-apply-specialist-methods). Prefer Context Mode for targeted analysis of large inputs and configured RTK for ordinary command output. Use the same guide for unfamiliar dependencies or specialist decisions. For a small, clear edit, go straight to the relevant source and focused check.
+Reuse visible evidence while its source and scope still match. For repeated lookups, large inputs or unfamiliar dependencies, use the [tool selection guide](METHODS.md#find-and-apply-specialist-methods). Prefer Context Mode for analysis and configured RTK for routine commands. For a small edit, go straight to the relevant source and focused check.
 
 If a tool is absent or unsuitable, use native search, scoped reads and project tests. Respect host and project restrictions. Skill invocation grants no permission to install tools, change global settings, send private data or incur new costs. Report a missing capability when it limits the result.
 
