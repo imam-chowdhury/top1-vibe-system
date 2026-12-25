@@ -53,6 +53,18 @@ Skill-এর নাম আর কাজটা বললেই হবে। প�
 
 Context Mode ও RTK-এর সঙ্গে নতুন করে LeanCTX install করতে হবে না। [পদ্ধতি](METHODS.md#reuse-context-without-losing-evidence) · [তুলনার ফল ও সীমা](MAINTAINING.md#context-retrieval-comparison)
 
+## CPU, RAM আর disk খরচ কখন কমাবে
+
+প্রতিটি project-এ agent দেখবে পরিবর্তনটি কতটা CPU, RAM বা disk ব্যবহার করতে পারে। খরচ বেশি হলে আগে মাপবে কোন ধাপে সময় বা জায়গা যাচ্ছে। যেমন, বড় file একবারে memory-তে না তুলে অল্প অল্প করে পড়লেই অনেক সময় সমস্যার সমাধান হয়।
+
+এরপরও সমস্যা থাকলে প্রয়োজনমতো একটি অংশ Rust বা Go দিয়ে পরীক্ষা করবে। একই data, hardware ও কাজের চাপে ফলাফল, ভুল সামলানোর আচরণ এবং পুরো কাজের সময় তুলনা করবে। মান কমলে বা লাভ অনিশ্চিত হলে আগের implementation রাখবে। সাধারণ UI edit-এ এই benchmark চালানোর দরকার নেই।
+
+```text
+$top1-vibe-system এই app-এর সবচেয়ে খরচের কাজটা খুঁজে বের করো। ফলের মান ঠিক রেখে CPU, RAM আর disk ব্যবহার কমাও। কোন পরিবর্তনে কত লাভ হলো আর কী যাচাই বাকি জানাও।
+```
+
+[পদ্ধতি ও Rust/Go reference](METHODS.md#resource-efficiency) · [QA](QA_CHECKLIST.md#performance-comparison) · [নমুনা পরীক্ষার ফল](MAINTAINING.md#resource-comparison)
+
 ## Security check কখন বদলাবে
 
 কী বদলাচ্ছে, তার ওপর [পরীক্ষার ধরন](METHODS.md#data-and-access) নির্ভর করবে। এই নিয়মে আলাদা approval, নতুন plugin বা নির্দিষ্ট framework বাধ্যতামূলক নয়। Project-এর নিজস্ব নিয়ম ও অনুমতি বহাল থাকবে।

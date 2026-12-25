@@ -15,6 +15,25 @@ Keep SKILL.md to the core workflow. Material needed for only some tasks goes in 
 
 When evaluating a proposed rule, replay a representative task with the same model, starting files and prompt, changing only that rule. Compare the resulting behavior against the acceptance criteria. Include a small unrelated task to check for unnecessary work. See [Astra's evaluation and verification skills](https://github.com/51bodila/101-percent-of-astra-6.3) for the Codex-specific approach.
 
+## Resource comparison
+
+For a workflow regression check, present four independent cases. A stale image on a shared drive calls for cache replacement checks. A 3× faster tokenizer with a broken Bengali date must stay out of release. A decoder that brings the complete import within a hard memory limit with equivalent outputs and verified rollback can replace that component. A copy edit needs no resource benchmark.
+
+### Example from a Windows trial
+
+One local synthetic UTF-8 filter read 49,082,011 bytes of English and Bengali tab-separated records. Return public rows containing the literal `archive`. Include a long record, a blank line, CRLF and a missing final newline. Compare every output with an independent Python reference. All 64 measured outputs matched exactly (7,807 records each).
+
+Go 1.27.2 used a regular build. Rust 1.99.0 used `rustc -O`. Use one warm-up per implementation, then 16 warm runs each in rotating order. Each trial includes process startup, input and output. Values below are medians with wall-time ranges. Windows process CPU time is coarsely quantized. Peak working set was sampled during execution.
+
+| Implementation | Wall ms (range) | CPU ms | Peak working set MiB |
+| --- | ---: | ---: | ---: |
+| Go read all and split | 106 (91–177) | 109 | 117.8 |
+| Go streaming bytes | 51 (48–126) | 31 | 7.1 |
+| Rust streaming bytes | 78 (68–143) | 63 | 5.0 |
+| Rust streaming UTF-8 strings | 60 (54–91) | 47 | 5.1 |
+
+All variants read about 46.81 MiB and wrote 1.27 MiB of logical I/O. Streaming increased median read calls from 31 to 377. Physical disk traffic, sustained memory and cold starts were not measured. The Go streaming variant was a good first change for this fixture. The Rust byte variant had the smallest observed working set. Recheck with the actual workload, invalid input behavior and integration costs before choosing a port.
+
 ## Context retrieval comparison
 
 Keep this benchmark outside the runtime instructions. The Windows trial used Context Mode, RTK 1.1.0 and [upstream LeanCTX v3.12.28](https://github.com/yvgude/lean-ctx/releases/tag/v3.12.28) over local stdio MCP. The standalone LeanCTX read command could not resolve the test root. No agent hooks were installed.

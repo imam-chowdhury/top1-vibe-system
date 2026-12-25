@@ -24,6 +24,14 @@ For each essential outcome, require evidence through the normal entry point that
 - [ ] For public pages intended for discovery, check page titles, meaningful headings, links, and indexability. For deployment changes, verify configuration and the production build in an authorized preview environment.
 - [ ] Record the command or scenario, tested revision and relevant local changes, environment, inputs and result. Reference existing reports when sufficient. Keep sensitive data out.
 
+## Performance comparison
+
+For [resource-sensitive work](METHODS.md#resource-efficiency), use the checks that apply. Keep ordinary UI fixes focused.
+
+- [ ] Establish expected outputs and guardrails before tuning. Compare correctness, error handling and side effects on typical, large and unusual inputs. Include multilingual cases where relevant. For approximate or ranked results, use held-out quality checks. Reject regressions even if the candidate is faster.
+- [ ] Repeat matched trials with the same inputs, hardware limits, concurrency, build settings and cache state. Alternate order, separate cold and warm results, and report sample size and variation. Compare CPU per completed task, peak and sustained memory, I/O and end-to-end performance as applicable. Identify estimates and missing measurements.
+- [ ] Check that savings survive integration, including data transfer and background work. Confirm the prior implementation can be restored. Report baseline, candidate, protected outcomes, trade-offs and the adoption decision.
+
 ## Data and access checks
 
 Use synthetic fixtures in authorized project tests. Select only checks relevant to the [changed behavior](METHODS.md#data-and-access).

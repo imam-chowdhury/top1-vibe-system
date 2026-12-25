@@ -6,6 +6,34 @@ Read the section that matches the decision in front of you. [SKILL.md](SKILL.md)
 
 Define the value a person actually receives. For a completion rate, divide distinct eligible starts that reach a confirmed result by all eligible starts in the same cohort and time window. Count retries once. Record a baseline, a guardrail such as cancellations, and what result would change the decision. For recurring products, check whether people repeat the valuable action at the natural interval. Use existing, authorized, minimal data. If no baseline exists, specify how to collect it and leave impact unknown.
 
+## Resource efficiency
+
+Start with a user task and a unit of work, such as one completed search, imported page or rendered frame. Set a measurable goal and quality limits from the project. When targets are unknown, record the baseline and label proposed thresholds. For new products choose the simplest viable stack and measure the first working path.
+
+### Locate the cost
+
+Profile a representative optimized build on an authorized target or isolated equivalent. Separate application work from database, remote service, queue and storage waits. Measure the affected resources alongside throughput, tail latency and failures. Include workers and downstream services when work moves between processes.
+
+| Signal | What to measure | First experiment |
+| --- | --- | --- |
+| CPU | CPU time per successful task, hot functions and contention | Remove repeated work, improve the algorithm, batch calls or bound parallelism. Check the slowest requests under load. |
+| Memory | Peak and sustained resident memory, allocations and retained data after repeated cycles | Stream inputs, limit queue and cache sizes, reduce copies. Check large inputs and recovery after load subsides. |
+| Disk and network storage | Bytes read and written, operations, wait time and storage growth. Separate logical I/O from physical disk activity. | Inspect query plans, unnecessary scans and file opens. Try incremental updates or bounded caching. Verify replacement, expiry and access changes on a warm cache. |
+
+### Choose the implementation
+
+1. Compare the baseline with the best simple change in the current stack first. Reuse a maintained library where it fits. If most time is waiting, address that dependency first.
+2. If a measured cost remains, prototype one replaceable component. Consider Rust for compute or allocation-heavy work and Go for a suitable service or worker. Keep the public contract and a rollback path. Check fallback behavior under the target limits. Include serialization, copying, process startup, build, deployment and maintenance costs. Avoid a language change based on a microbenchmark alone.
+3. Run the [comparison checks](QA_CHECKLIST.md#performance-comparison). Adopt the smallest option with a repeatable end-to-end benefit beyond run variation, equivalent results and acceptable resource trade-offs. If a candidate fails, keep the working version and continue with other improvements. If measurement is unavailable, give a runnable experiment and mark the gain unverified.
+
+### Specialist references
+
+Consult these references on demand. Check compatibility with the installed platform before using any optional tool.
+
+- **Rust.** Use [m10-performance](https://github.com/actionbook/rust-skills/blob/main/skills/m10-performance/SKILL.md) for bottleneck selection, [rust-memory-optimization](https://github.com/tstapler/dotfiles/blob/master/.claude/skills/rust-memory-optimization/SKILL.md) for allocation and retention, and [Blazing Rust](https://github.com/painhardcore/blazing-rust) for one measured change at a time. Use [platform-appropriate profilers](https://nnethercote.github.io/perf-book/profiling.html). Linting alone cannot establish memory safety or leak freedom.
+- **Go.** Consult [go-performance-review](https://github.com/eduardo-sl/go-agent-skills). Use [pprof and traces](https://go.dev/doc/diagnostics) to distinguish CPU, heap and blocking. Compare repeated `go test -bench` runs with `-benchmem` and [benchstat](https://pkg.go.dev/golang.org/x/perf/cmd/benchstat). Consider [PGO](https://go.dev/doc/pgo) with a representative CPU profile before replacing a hot path.
+- **Incremental ports.** Borrow the comparison approach of [Rust Anything](https://github.com/erkamyaman/rust-anything) or [Go Anything](https://github.com/boracomet/go-anything). Replay the same inputs against both versions, including errors and edge cases. Compare side effects with isolated fixtures. Never replay real payments, messages or production writes.
+
 ## Reliability and rollout
 
 Apply only the parts affected. Start with the existing deployable unit. Add infrastructure when a measured limit, isolation requirement or recovery objective warrants it.

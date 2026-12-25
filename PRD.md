@@ -34,6 +34,7 @@ Identify the current screen or route, the observed friction, and the journey to 
 - For sensitive flows, identify who may view or change each record, what data leaves the app, and how long it is needed.
 - Data source, ownership, persistence, and external dependencies where relevant
 - Important failure case and recovery behavior
+- For resource-sensitive work, name the workload, target device or server limits, CPU, memory or disk goal, and the output quality that must be preserved.
 - Explicit exclusions or unresolved assumptions
 
 ## Release risks (only where relevant)

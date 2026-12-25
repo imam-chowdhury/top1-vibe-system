@@ -1,6 +1,6 @@
 ---
 name: top1-vibe-system
-description: Use for app builds, redesigns, features, fixes, or app infrastructure and release reviews. Also use when explicitly invoked as top1-vibe-system. Guides product decisions, design, engineering and verification.
+description: Use for app builds, redesigns, features, fixes, CPU, memory and disk optimization, infrastructure or release reviews. Also use when explicitly invoked as top1-vibe-system. Guides product decisions, design, engineering and verification.
 ---
 
 # Top 1% Vibe System
@@ -26,6 +26,7 @@ Before implementation, choose one observable success measure and one outcome to 
 Read only the relevant sections before committing to a design or implementation.
 
 - New journeys or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome).
+- In every project, consider CPU, memory and disk impact. For a new workload, performance issue or material change in resource use, [profile and optimize](METHODS.md#resource-efficiency) the relevant path. Benchmark Rust or Go only where justified. Skip unrelated performance work for small edits.
 - Changes to data flows, dependencies, permissions or consequential actions → [targeted security checks](METHODS.md#data-and-access).
 - Shared writes, service dependencies, migrations, capacity or launch decisions → [reliability and rollout](METHODS.md#reliability-and-rollout). Cover these even in a planning memo.
 
