@@ -19,11 +19,11 @@ test('explicit invocation and learning opt-outs remain configured', () => {
 })
 
 test('relative guide links and section anchors resolve inside the repository', () => {
-  for (const file of [...guides, 'README.md', 'MAINTAINING.md']) {
+  for (const file of [...guides, 'README.md', 'MAINTAINING.md', 'benchmarks/README.md']) {
     for (const [, link] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       if (/^https?:\/\//i.test(link)) continue
       const [target, anchor] = link.split('#')
-      const path = relative(root, resolve(root, target || file))
+      const path = relative(root, target ? resolve(root, file, '..', target) : resolve(root, file))
       const reason = file + ' -> ' + link
       assert.ok(!isAbsolute(path) && !path.startsWith('..'), reason)
       assert.ok(existsSync(resolve(root, path)), reason)
@@ -34,4 +34,15 @@ test('relative guide links and section anchors resolve inside the repository', (
       assert.ok(ids.includes(anchor), reason)
     }
   }
+})
+
+test('major UI reviews require evidence and leave unobserved outcomes open', () => {
+  const design = read('DESIGN_RULES.md').split('## Design review\n')[1].split('\n## ')[0]
+  const rows = [...design.matchAll(/^\| (\d+)\. /gm)].map(match => Number(match[1]))
+  assert.deepEqual(rows, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10])
+  assert.match(design, /actual representative-user evidence/)
+  assert.match(design, /Do not rescale partial evidence/)
+  assert.match(design, /critical defect blocks readiness/)
+  assert.match(read('SKILL.md'), /Skip visual work for non-UI tasks/)
+  assert.match(read('QA_CHECKLIST.md'), /missing participant evidence as unknown/)
 })

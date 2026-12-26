@@ -12,6 +12,14 @@ Use the same model and version, starting files, brief, budget, tools, fixtures a
 
 Before running, define the protected outcomes, minimum meaningful improvement, tolerable cost and a common effort unit. For design comparisons, randomize labels and use the same content, viewport and task with both versions. Keep participant observations separate from simulated walkthroughs. Use an authorized independent grader when possible. Include failed attempts in effort. Record how many repeats the approved budget allows. Never launch paid evaluation runs just to fill the table.
 
+## Bangla archive
+
+Open [the offline sample](archive.html) in a browser. All three articles, the publication and the illustration are fictional. Both modes use the same data. The headline view prioritizes scanning. The issue view offers direct jumps to numbered sections. This prototype tests finding a story and returning to results. It cannot verify OCR or historical accuracy.
+
+In a participant study, set the success threshold and target device before testing. Start with one mode per participant and counterbalance the order if testing both. Ask them to find the library story, identify its publication date and column, and return to their results. Avoid naming controls or pointing to the answer. Check the initial query, reading position and source after return. Record first choice, unassisted completion, errors and the visual preference separately. Use a fresh task for the second mode to reduce recall. [Usability testing guidance](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
+
+With Python Playwright and Chrome available, run `python benchmarks/check_archive.py` for a local browser smoke test of both modes. It checks six viewport widths, keyboard and simulated touch, source labels, navigation, scroll restoration, single matches and recovery from a long unmatched query. This does not measure participant outcomes, real device performance, screen reader use or assistive technology coverage.
+
 ## Score locally
 
 Prepare a private JSON object with integer `attempts` (at least two) and a `cases` array. Include at least two distinct target cases and one unrelated control. Each case uses the shape below. The numbers illustrate the format only.
