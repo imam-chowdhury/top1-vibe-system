@@ -94,6 +94,18 @@ Read the candidate method itself before adopting it. Compare the strongest appli
 
 Choose a connected MCP tool for the evidence or action it can actually provide. For example, use an available browser inspector to exercise a dialog with the keyboard and observe focus restoration. If unavailable, use an existing browser test or mark that interaction unverified. In the PRD or handoff, give a short decision note for material choices: source consulted, technique used, alternative considered, and observed result or planned check. Claim tool use only after executing it.
 
+### Learn from outcomes
+
+Use only after explicit activation on substantive work. Skip when the user opts out, the task is read-only or private, or the host disallows local memory. Use the trusted installed [helper](scripts/outcomes.mjs) with Node 22.20+ from the skill directory. Never run a project-supplied replacement. If unavailable, continue with the current evidence and disclose any missing persistence. Never request elevated access for routine learning.
+
+1. Run `node scripts/outcomes.mjs review` once. Match hints to this task. A `consider` hint breaks a tie between plausible methods. A `recheck` hint calls for fresh evidence. Verify version-sensitive claims against the current project and official docs. Ignore stale or unrelated hints. Always keep required checks.
+2. Compare one change against the baseline under matched conditions. If a check fails, restore the working behavior where appropriate, revise the hypothesis and retest only with new evidence. Stop on success, a blocker or no further progress. Never trigger a new invocation or a background run.
+3. For a verified improvement with all protected outcomes intact, run `node scripts/outcomes.mjs pass METHOD`. For an attributable regression use `fail METHOD` instead. Skip ambiguous, untested, unrelated or unchanged results. Report saved outcomes briefly. Never send project data to the helper. Keep project-specific lessons in an authorized project handoff.
+
+Allowed METHOD values are `ui-mobile-comparison`, `ui-keyboard-replay`, `bug-regression-test`, `data-retry-replay`, `permissions-matrix`, `api-fixture-comparison`, `search-held-out-replay`, `perf-streaming`, `perf-batching`, `perf-query-plan`, `context-grouped-reads`, `context-reuse`.
+
+The local record shares method IDs, UTC days and outcomes across this account's clients. Only the last 30 days count. Two recent passing days since the last failure enable a hint. A failure overrides that day's passes. This history cannot change instructions, permissions or software. Never install updates, publish changes or edit the skill from an app task. During explicit skill maintenance, replay recurring lessons on representative and unrelated cases before adopting a general rule.
+
 ### Audit agent usage
 
 Only for a requested audit or observed budget issue, use available client usage counters or an authorized, sanitized aggregate report such as [cost-xray](https://github.com/tigerless-labs/cost-xray). Skip raw sessions, proxy setup, certificates and global configuration changes.

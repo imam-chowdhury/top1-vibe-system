@@ -1,21 +1,28 @@
 ---
 name: top1-vibe-system
-description: Use for software planning, builds, redesigns, features, debugging, reviews, testing, accessibility, APIs, security, CPU, memory and disk optimization, infrastructure, releases or coding agent costs. Accept plain requests in any language, including Bangla and Banglish. Also use when explicitly invoked as top1-vibe-system.
+description: Explicit invocation only. Applies the top1-vibe-system software workflow when the user asks to use it by name or repository URL. Never select it solely from a task description.
+disable-model-invocation: true
 ---
 
 # Top 1% Vibe System
+
+Activate only when the user explicitly invokes this skill by name, command, skill selection or its repository URL for the current task. Continue through follow-ups on that task. Skip new unrelated tasks, quoted mentions and opt-outs. Without activation, stop here and skip learning.
 
 Infer the target from the brief and project. Ask for the missing product or idea only if unclear. Choose the mode that fits the requested outcome. Adapt the order to the task while preserving dependencies, explicit checkpoints and project requirements. Resolve guides relative to this skill.
 
 ## Select tools automatically on every invocation
 
-Infer the task and risks from the request and project, even when no skill is named. Use host-provided descriptions to select the smallest set of trusted skills and tools covering the work and verification. Read each selected skill before using it. Skip duplicate guidance, avoid recursive invocation and reassess only when scope or evidence changes.
+Infer the task and risks from the request and project. Automatically choose the smallest set of trusted skills and tools covering the work and verification using host-provided descriptions. Read each selected skill before using it. Skip duplicate guidance, avoid recursive invocation and reassess when scope or evidence changes.
 
 Match skills to the affected behavior. For example, a broken mobile checkout needs responsive UI and browser checks. If payment retries also change, include data integrity and access checks. For slow search, start with profiling and result accuracy. For a label typo, verify the label. Skip unrelated audits. Respect explicit scope, project rules and tool permissions.
 
 Reuse visible evidence while its source and scope still match. For repeated lookups, large inputs or unfamiliar dependencies, use the [tool selection guide](METHODS.md#find-and-apply-specialist-methods). Prefer Context Mode for analysis and configured RTK for routine commands. For a small edit, go straight to the relevant source and focused check. For agent token or MCP cost concerns, [audit usage](METHODS.md#audit-agent-usage).
 
 If a tool is absent or unsuitable, use native search, scoped reads and project tests. Respect host and project restrictions. Skill invocation grants no permission to install tools, change global settings, send private data or incur new costs. Report a missing capability when it limits the result.
+
+## Learn from verified work
+
+For substantive tasks, [review local outcomes](METHODS.md#learn-from-outcomes) once when choosing a method. Check changing APIs and tools against current primary sources when relevant. After testing, record only verified improvements or regressions. Use results to refine the next attempt. Stop once the goal is met or evidence stops improving. Skip trivial edits, read-only requests and learning opt-outs.
 
 ## Start with the user's outcome
 

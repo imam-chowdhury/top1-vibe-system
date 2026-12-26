@@ -25,15 +25,21 @@ Node.js 22.20 বা পরের সংস্করণ এবং npx থাক�
 
 Install শেষে target project-এ নতুন agent session খোলো। Global install যাচাই করতে terminal-এ `npx skills list -g` চালিয়ে `top1-vibe-system` খোঁজো। অন্য coding agent-এর জন্য CLI-র সমর্থিত identifier দিয়ে `-a`-এর মান বদলাও, অথবা উপরের repo prompt ব্যবহার করো। [CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
-## Skill-এর নাম না লিখে শুরু
+## একবার নাম বললেই হবে
 
-Global install-এর পর নিজের agent-এর user instructions-এ নিচের নিয়ম একবার রাখলে নতুন session-এ কাজটা সরাসরি বলতে পারো। Codex-এ `~/.codex/AGENTS.md`, Claude Code-এ `~/.claude/CLAUDE.md` আর Antigravity-তে `~/.gemini/GEMINI.md` ব্যবহার করো। আগের নিয়ম রেখে যোগ করো।
+প্রতিটি নতুন কাজে skill-টি ডাকো। একই কাজের পরের বার্তায় আবার বলতে হবে না। নাম না বললে নতুন কাজে এই workflow বা শেখার ধাপ চালু হবে না। পুরোনো global instructions-এ সব কাজে skill চালুর নিয়ম থাকলে সেটি সরাও।
 
 ```text
-For software projects and coding agent costs, use the installed top1-vibe-system skill by default, even when unnamed. Apply only relevant skills and checks. Respect project instructions, explicit opt-outs and existing permissions. Skip unrelated requests.
+$top1-vibe-system ফোনে checkout আটকে যাচ্ছে, কারণ খুঁজে ঠিক করো।
 ```
 
-যেমন, “ফোনে checkout আটকে যাচ্ছে, কারণ খুঁজে ঠিক করো।” Agent-এর কাছে skill না থাকলে বা global rules বন্ধ থাকলে নিচের সরাসরি পদ্ধতি ব্যবহার করো।
+[Codex](https://developers.openai.com/codex/skills/) এর জন্য [activation policy](agents/openai.yaml) এবং [Claude Code](https://code.claude.com/docs/en/skills) এর জন্য skill-এর frontmatter ব্যবহার করা হয়েছে। [Antigravity](https://antigravity.google/docs/skills/)-তে skill-এর নির্দেশনা আর global rule দিয়ে নাম ধরে ডাকার নিয়ম রেখো।
+
+## আগের কাজ থেকে শেখা
+
+বিশ্বস্ত local installation-এ Node 22.20+ ও [helper](scripts/outcomes.mjs) থাকলে তিনটি agent একই কম্পিউটারে একই user-এর `~/.top1-vibe-system/outcomes-v1.sqlite` ব্যবহার করতে পারে। কোন পদ্ধতি কোন UTC দিনে পরীক্ষায় সফল বা ব্যর্থ হয়েছে সেটুকু রাখা হয়। ৩০ দিনের মধ্যে দুই আলাদা দিনে সফল পদ্ধতি আগে বিবেচনা করবে। ব্যর্থ হলে আবার পরীক্ষা লাগবে। নতুন কাজের প্রমাণই চূড়ান্ত। [বিস্তারিত নিয়ম](METHODS.md#learn-from-outcomes)
+
+শেখা বাদ দিতে বলো “এই কাজে শেখা বন্ধ রাখো।” নিজের ফল দেখতে skill folder থেকে `node scripts/outcomes.mjs review` চালাও। এতে প্রাসঙ্গিক পরামর্শের তালিকা পাওয়া যায়। অ্যাপের কাজ থেকে skill-এর source বদলানো বা background update চালু হয় না।
 
 ## একই কাজ তিনটি agent-এ
 
