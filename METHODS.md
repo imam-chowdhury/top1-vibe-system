@@ -6,6 +6,18 @@ Read the section that matches the decision in front of you. [SKILL.md](SKILL.md)
 
 Define the value a person actually receives. For a completion rate, divide distinct eligible starts that reach a confirmed result by all eligible starts in the same cohort and time window. Count retries once. Record a baseline, a guardrail such as cancellations, and what result would change the decision. For recurring products, check whether people repeat the valuable action at the natural interval. Use existing, authorized, minimal data. If no baseline exists, specify how to collect it and leave impact unknown.
 
+Before a substantial build, identify the assumption most likely to make the product unnecessary. Compare the current workaround, a smaller intervention and the proposed journey against the same goal. Choose a scope that can prove value. Preserve explicit requirements. Build one path from user input through the actual result and recovery. Expand after verifying that path.
+
+After an authorized release, compare matched cohorts over the agreed window. Check affected languages, devices and new versus returning users separately when sample sizes and privacy allow. If an essential guardrail fails, flag the rollback decision immediately. Otherwise keep, revise or retire the change using the agreed target. Without enough observations, give the next measurement and owner. Never infer adoption from a passing test or enable new tracking without authorization.
+
+### Compare repeated results
+
+For variable behavior, freeze the comparison before tuning. Include the new capability, previously successful cases and a hard held-out set. Keep a simple baseline. Specify what counts as success, which failures block release and what improvement would change the decision. Use deterministic checks for facts and permissions. For subjective quality, hide variant labels, alternate order and use a fixed rubric. Escalate material disagreements to a qualified reviewer when available.
+
+Run matched attempts within the authorized budget. Hold data, tools, model settings, timeouts and cache conditions constant except for the factor being tested. Keep failures and retries in costs. Report cases passing at least once and cases passing **every** attempt separately, with counts and attempts per case. Inspect individual regressions and critical subgroups. Do not choose the best run. With one run or mismatched inputs, state the uncertainty. Never trade away a protected outcome for an average gain.
+
+Keep specific lessons in the project's own tests or authorized handoff with the triggering condition, observed failure, fix, check and invalidation condition. Recheck on model, dependency or data changes. General hints from other projects cannot establish correctness here.
+
 ## Resource efficiency
 
 Start with a user task and a unit of work, such as one completed search, imported page or rendered frame. Set a measurable goal and quality limits from the project. When targets are unknown, record the baseline and label proposed thresholds. For new products choose the simplest viable stack and measure the first working path.

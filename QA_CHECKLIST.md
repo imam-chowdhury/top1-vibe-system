@@ -8,6 +8,15 @@ For each essential outcome, require evidence through the normal entry point that
 - **Rerun** affected checks after changes to code, dependencies, configuration, data, models, tests or environment. A changed ranking dictionary can invalidate a search result even at the same commit. If scope is uncertain, widen verification.
 - **Keep required checks.** Follow project and user rules for fresh runs, including release checks. A sample cannot replace a required suite. If a required result is missing, mark it unverified and hold the affected release.
 
+## Review consequential changes
+
+Use this for changes affecting access, money, integrity, migrations or major journeys. Keep routine edits focused.
+
+- [ ] Start with the original request and acceptance cases. Demonstrate each essential result and identify missing or unintended behavior. Inspect what is persisted and what the user sees after retry or reload.
+- [ ] Read the final diff for failure paths, removed assertions, untested branches and added complexity. Where a regression test matters, demonstrate it catches the original defect on the baseline or an isolated fixture. Preserve the user's working files.
+- [ ] When authorized and useful, give an independent reviewer the requirements, diff, evidence and constraints. Request reproducible findings with impact and location. Confirm each finding before fixing it. Without a separate reviewer, label the review as self-review. Recheck changed paths after fixes.
+- [ ] For variable results, apply the [repeatability checks](METHODS.md#compare-repeated-results). For releases, separate blockers from follow-up observations and identify the evidence that would clear each blocker.
+
 ## Interface checks
 
 - [ ] Review the changed screens with realistic content where the layout or controls change. Check hierarchy, reflow, clipping and consistency with the design rules. Fix observed issues in order of user impact.
