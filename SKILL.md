@@ -1,6 +1,6 @@
 ---
 name: top1-vibe-system
-description: Use for app builds, redesigns, features, fixes, CPU, memory and disk optimization, infrastructure or release reviews. Also use when explicitly invoked as top1-vibe-system. Guides product decisions, design, engineering and verification.
+description: Use for software planning, builds, redesigns, features, debugging, reviews, testing, accessibility, APIs, security, CPU, memory and disk optimization, infrastructure, releases or coding agent costs. Accept plain requests in any language, including Bangla and Banglish. Also use when explicitly invoked as top1-vibe-system.
 ---
 
 # Top 1% Vibe System
@@ -9,7 +9,9 @@ Infer the target from the brief and project. Ask for the missing product or idea
 
 ## Select tools automatically on every invocation
 
-Choose the smallest set of available tools, skills and MCP integrations that covers the task and verification. Prefer an existing capability that enforces permissions, preserves evidence or simplifies the work. Reassess when requirements or evidence change.
+Infer the task and risks from the request and project, even when no skill is named. Use host-provided descriptions to select the smallest set of trusted skills and tools covering the work and verification. Read each selected skill before using it. Skip duplicate guidance, avoid recursive invocation and reassess only when scope or evidence changes.
+
+Match skills to the affected behavior. For example, a broken mobile checkout needs responsive UI and browser checks. If payment retries also change, include data integrity and access checks. For slow search, start with profiling and result accuracy. For a label typo, verify the label. Skip unrelated audits. Respect explicit scope, project rules and tool permissions.
 
 Reuse visible evidence while its source and scope still match. For repeated lookups, large inputs or unfamiliar dependencies, use the [tool selection guide](METHODS.md#find-and-apply-specialist-methods). Prefer Context Mode for analysis and configured RTK for routine commands. For a small edit, go straight to the relevant source and focused check. For agent token or MCP cost concerns, [audit usage](METHODS.md#audit-agent-usage).
 

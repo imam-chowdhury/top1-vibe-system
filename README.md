@@ -25,6 +25,16 @@ Node.js 22.20 বা পরের সংস্করণ এবং npx থাক�
 
 Install শেষে target project-এ নতুন agent session খোলো। Global install যাচাই করতে terminal-এ `npx skills list -g` চালিয়ে `top1-vibe-system` খোঁজো। অন্য coding agent-এর জন্য CLI-র সমর্থিত identifier দিয়ে `-a`-এর মান বদলাও, অথবা উপরের repo prompt ব্যবহার করো। [CLI command reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
+## Skill-এর নাম না লিখে শুরু
+
+Global install-এর পর নিজের agent-এর user instructions-এ নিচের নিয়ম একবার রাখলে নতুন session-এ কাজটা সরাসরি বলতে পারো। Codex-এ `~/.codex/AGENTS.md`, Claude Code-এ `~/.claude/CLAUDE.md` আর Antigravity-তে `~/.gemini/GEMINI.md` ব্যবহার করো। আগের নিয়ম রেখে যোগ করো।
+
+```text
+For software projects and coding agent costs, use the installed top1-vibe-system skill by default, even when unnamed. Apply only relevant skills and checks. Respect project instructions, explicit opt-outs and existing permissions. Skip unrelated requests.
+```
+
+যেমন, “ফোনে checkout আটকে যাচ্ছে, কারণ খুঁজে ঠিক করো।” Agent-এর কাছে skill না থাকলে বা global rules বন্ধ থাকলে নিচের সরাসরি পদ্ধতি ব্যবহার করো।
+
 ## একই কাজ তিনটি agent-এ
 
 Codex-এ `$top1-vibe-system`, VS Code-এর Claude Code extension-এ `/top1-vibe-system` এবং Antigravity IDE-তে `top1-vibe-system skill ব্যবহার করো` দিয়ে শুরু করো। তিনটিতেই একই পাঁচটি ফাইল লাগে। Agent-এর নিজস্ব model ও tools দিয়েই কাজ চলবে।
@@ -43,7 +53,7 @@ $top1-vibe-system এই app-এর মূল কাজটা সহজ কর�
 
 ## Agent নিজে কীভাবে tool বাছবে
 
-Skill-এর নাম আর কাজটা বললেই হবে। প্রতিটি project-এ agent আগে দেখবে কোন tools ব্যবহার করা যায়। বড় handoff বা log থেকে তথ্য বের করতে Context Mode, সাধারণ terminal output ছোট করতে configured RTK, আর একাধিক module-এর সম্পর্ক বুঝতে হালনাগাদ Graphify graph ব্যবহার করবে। Code অকারণে জটিল হলে Ponytail-এর পদ্ধতিতে সহজ সমাধান খুঁজবে।
+প্রতিটি project-এ agent কাজের ধরন দেখে প্রাসঙ্গিক skill আর tool বেছে নেবে। বড় handoff বা log থেকে তথ্য বের করতে Context Mode, সাধারণ terminal output ছোট করতে configured RTK, আর একাধিক module-এর সম্পর্ক বুঝতে হালনাগাদ Graphify graph ব্যবহার করবে। Code অকারণে জটিল হলে Ponytail-এর পদ্ধতিতে সহজ সমাধান খুঁজবে।
 
 ছোট fix সরাসরি source দেখে পরীক্ষা করবে। কোনো tool না থাকলে project-এর নিজস্ব search আর tests ব্যবহার করবে। Skill নিজে plugin install করে না। Headroom কেবল খরচের প্রমাণ ও উপযুক্ত অনুমতি থাকলে বিবেচনা করবে। [Tool বাছাইয়ের নিয়ম](METHODS.md#find-and-apply-specialist-methods) · [Skill update ও sync](MAINTAINING.md)
 
