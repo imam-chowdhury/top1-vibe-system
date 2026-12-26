@@ -34,7 +34,8 @@ Before implementation, choose one observable success measure and one outcome to 
 
 Read only the relevant sections before committing to a design or implementation.
 
-- New journeys or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome).
+- New journeys or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome). Test the riskiest assumption with the smallest useful end-to-end version before expanding.
+- Changes to ranking, prompts, models or agent behavior → [compare repeated results](METHODS.md#compare-repeated-results).
 - In every project, consider CPU, memory and disk impact. For a new workload, performance issue or material change in resource use, [profile and optimize](METHODS.md#resource-efficiency) the relevant path. Benchmark Rust or Go only where justified. Skip unrelated performance work for small edits.
 - Changes to data flows, dependencies, permissions or consequential actions → [targeted security checks](METHODS.md#data-and-access).
 - Shared writes, service dependencies, migrations, capacity or launch decisions → [reliability and rollout](METHODS.md#reliability-and-rollout). Cover these even in a planning memo.
@@ -58,7 +59,7 @@ Match effort to the consequence of failure. Emphatic wording alone adds no extra
 
 - **Scope.** Preserve existing changes. For a focused fix, go straight to mode C. For larger work, tackle the highest-impact gap first.
 - **Budget.** Use real time, context and cost limits when known. Schedule required checks early where they can finish. Reserve time for verification. Trim optional work before essentials. Continue feasible work until the outcome is verified or blocked.
-- **Review.** Review the finished change against the acceptance criteria. Add interim checks at risky boundaries. Delegate only when authorized and an independent check or separable task justifies the overhead. Verify delegated findings.
+- **Review.** Check the requested behavior first, then inspect implementation risks in the final diff. For consequential changes use the [review procedure](QA_CHECKLIST.md#review-consequential-changes). Delegate only when authorized and worthwhile.
 - **Finish.** Use the [QA evidence rules](QA_CHECKLIST.md#verification-evidence) to decide what to rerun. Fix failures and replay affected checks. If blocked, record the last verified state, remaining risk and next runnable step.
 
 ## Ask when the answer changes the work
@@ -98,7 +99,7 @@ Run the current app where possible. Record the main journey, its result, and des
 
 ## C. Add a feature or fix a bug
 
-Identify the affected journey and define the expected result. For a bug, capture the failing behavior when feasible. Trace its callers and data dependencies, make the smallest complete change, then verify through the normal entry point. Use [the design rules](DESIGN_RULES.md) for UI changes and select [QA checks](QA_CHECKLIST.md) for the actual impact. Add a regression test when existing coverage would miss the failure.
+Identify the affected journey and expected result. For a bug, trace the first point where actual behavior diverges from expected. Test one cause at a time. For testable behavior changes, run a focused test before editing and confirm it fails for the intended reason. Make the smallest complete change, pass the test, then simplify and rerun affected checks. If a test cannot reproduce the problem, capture the closest observable case and disclose the gap. Use [the design rules](DESIGN_RULES.md) for UI changes. Verify through the normal entry point. For a copy-only fix, inspect the affected text in context.
 
 ## Delivery
 

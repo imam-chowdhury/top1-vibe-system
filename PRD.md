@@ -6,6 +6,7 @@ Use this structure for a new build or redesign. The agent fills it from the brie
 
 - Who uses this and in what situation?
 - What are they trying to finish?
+- Which assumption could make this unnecessary? What small end-to-end trial would disprove it?
 - What observable outcome means they succeeded?
 - What friction or workaround exists today? Record the evidence or label the assumption.
 - Which users, success event, comparison period and guardrail define improvement? Record any baseline and the result that would change the decision.
@@ -42,4 +43,6 @@ Identify the current screen or route, the observed friction, and the journey to 
 - Which rule must hold even if two requests race or a response is lost?
 - What peak volume, service limit or spending cap constrains the design? Label estimates.
 - Who watches which signal, for how long, and when should rollout stop?
+- Which existing success must remain intact? Which held-out case or user group could an average hide?
+- When will we compare the outcome with the baseline and decide whether to keep, revise or retire this change?
 - How will the previous version work with new data? What data loss and downtime are tolerable, and how will recovery be demonstrated?
