@@ -19,6 +19,10 @@ Use this for changes affecting access, money, integrity, migrations or major jou
 
 ## Interface checks
 
+- [ ] For major UI work, apply the [ten design outcomes](DESIGN_RULES.md#design-review) to the final build. Keep subjective preference, observed behavior and measured performance separate. Treat missing participant evidence as unknown. For small edits use the affected checks only.
+- [ ] For web reflow, exercise 320 CSS pixels and 200% text enlargement separately. Inspect any legitimate two-dimensional content in its own region. Check focus under sticky elements, touch spacing, status announcements and access without dragging. Use the applicable [WCAG 2.2 requirements](https://www.w3.org/TR/WCAG22/).
+- [ ] In Bengali screens test conjuncts, above and below marks, a mixed-script query, numerals and multiline headlines in the actual font and fallback. Check the source image and accessible text against the same record. [Bengali script resources](https://www.w3.org/TR/beng-lreq/)
+
 - [ ] Review the changed screens with realistic content where the layout or controls change. Check hierarchy, reflow, clipping and consistency with the design rules. Fix observed issues in order of user impact.
 - [ ] Verify applicable [WCAG 2.2 criteria](https://www.w3.org/TR/WCAG22/). For changed dialogs and sticky UI, test whether focused controls stay visible and focus returns appropriately. For new touch controls, check target size or applicable spacing exceptions. Exercise keyboard, zoom, and reduced motion where relevant.
 - [ ] Exercise applicable loading, empty, error and success states. Check that input and progress survive recoverable failures.

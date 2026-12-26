@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="bn">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>জলরেখা · সংবাদ আর্কাইভের নমুনা</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#162f32;--red:#a43720;--rule:#b9bcb1;--muted:#485c5b;--sheet:#fffef7}
+body{margin:0;color:var(--ink);background:#f6f4ec;font:17px/1.65 "Nirmala UI","Noto Sans Bengali",sans-serif}
+[hidden]{display:none!important}
+button,input{color:inherit;font:inherit;border:0;background:none;min-width:0}
+button{cursor:pointer;min-height:44px;padding:6px 10px}
+:focus-visible{outline:3px solid #005fbc;outline-offset:3px}
+header,nav,.row,.tools,.strap,.meta,form,.end{display:flex;align-items:center;gap:12px}
+header,.tools,.strap,.end{justify-content:space-between;flex-wrap:wrap}
+header{max-width:1140px;margin:auto;padding:20px 24px}
+.brand{display:flex;align-items:center;gap:2px 10px;flex-wrap:wrap;max-width:100%;font-weight:bold;font-size:23px}
+.brand svg{width:38px;height:38px;color:var(--red)}
+small,.meta,.strap,.end,nav{font-size:15px;color:var(--muted)}
+nav{padding:3px;border:1px solid var(--rule);border-radius:8px;gap:2px;max-width:100%;flex-wrap:wrap}
+nav button{flex:1 0 auto;border-radius:5px;padding:6px 16px}
+button[aria-pressed=true]{color:var(--sheet);background:var(--ink)}
+nav button[aria-pressed=false]:hover,.back:hover{background:#e2e4da}
+main{max-width:980px;margin:24px auto 40px;padding:0 24px}
+.tools{border-bottom:2px solid var(--ink);padding-bottom:18px;gap:18px}
+.meta{gap:8px;flex-wrap:wrap}
+.meta b,.back,.section{color:var(--red)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(28px,4.4vw,44px);line-height:1.42;margin-top:4px}
+form{flex:0 1 335px;max-width:100%;gap:4px;border:1px solid #718181;background:var(--sheet);border-radius:6px;padding:3px}
+input{width:100%;padding:5px 10px}
+form button{background:var(--ink);color:white;border-radius:4px;flex-shrink:0;padding:5px 16px}
+form button:hover{background:#325456}
+.strap{padding:12px 0}
+.lead{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:32px}
+.story{text-align:left;padding:0;width:100%;min-width:0}
+.story:not(.lead){display:block}
+#count{overflow-wrap:anywhere}
+.story:hover .title,.story:focus-visible .title{color:var(--red);text-decoration:underline;text-underline-offset:5px}
+.art{display:block;width:100%;height:auto;aspect-ratio:1.8;background:#d8e1d6}
+.section{font-size:15px;font-weight:bold}
+.title{display:block;font-size:clamp(23px,3vw,30px);line-height:1.45;font-weight:bold;margin:7px 0 10px}
+.lead .title{font-size:clamp(28px,3.8vw,40px)}
+.summary{display:block;color:var(--muted)}
+.more{display:inline-block;color:var(--red);font-weight:bold;margin-top:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--rule);padding-top:20px;margin-top:26px}
+.pair .story{align-self:start}
+.paper{padding:clamp(14px,3vw,36px);background:var(--sheet);border:1px solid var(--rule)}
+.mast{text-align:center;border-block:4px double var(--ink);font-size:clamp(36px,6vw,60px);font-weight:bold;line-height:1.5}
+.columns{display:grid;grid-template-columns:1.65fr 1fr;gap:22px;align-items:start}
+.columns aside{border-left:1px solid var(--rule);padding-left:20px}
+aside .story+.story{border-top:1px solid var(--rule);margin-top:16px;padding-top:16px}
+.paper .title{font-size:24px}
+.paper .front .title{font-size:clamp(25px,3.3vw,37px)}
+.paper .summary{font-size:16px;margin-top:8px}
+.jump{display:flex;gap:10px;flex-wrap:wrap;padding:0 0 12px}
+.jump button{color:var(--red);border-bottom:1px solid currentColor;font-weight:bold;padding:4px}
+.jump button:hover{background:#eeeade}
+.end{border-top:1px solid var(--rule);margin-top:30px;padding:16px 0}
+.back{padding:6px 0;font-weight:bold}
+article{max-width:690px;margin:20px auto}
+article .art{margin:20px 0}
+article p{margin-top:18px;font-size:20px;line-height:1.85}
+article .meta{margin:10px 0}
+#empty{padding:32px 0}
+@media(max-width:720px){
+  header,main{padding-inline:18px}header{padding-block:14px}main{margin-top:6px}
+  form{flex-basis:100%}.tools{gap:12px}.lead,.pair,.columns{display:block}
+  .lead .art{margin-bottom:12px}.title{margin:4px 0 7px}
+  .pair,.pair .story+.story,.columns aside{margin-top:16px;border:0;border-top:1px solid var(--rule);padding:14px 0 0}
+  .paper .art{margin:10px 0}.strap{gap:3px 8px}.more{margin-top:6px}
+  .paper .title{font-size:22px}nav button{padding-inline:12px}
+}
+@media(max-width:500px){nav{width:100%}.brand{font-size:21px}.tools h1{font-size:23px}}
+@media(max-width:360px){header,main{padding-inline:12px}nav button{padding-inline:4px}.mast{font-size:30px}}
+@media(forced-colors:active){button{border:1px solid ButtonText}button[aria-pressed=true]{border:3px solid Highlight}}
+</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="river" viewBox="0 0 720 400">
+  <path fill="#ebd7b2" d="M0 0h720v400H0z"/>
+  <circle cx="470" cy="144" r="88" fill="#d15b38"/>
+  <path fill="#9cae99" d="M0 140q44 20 114 12t103 8 150 14 170 6 183-54v119H0z"/>
+  <path fill="#477875" d="M0 119l62 32 25-10 43 33 39-4 48 13 80 19 189-6 90-22 30 5 114-39v80H0z"/>
+  <path fill="#84aba4" d="M0 209h720v191H0z"/>
+  <path fill="#e8cb98" d="M366 211h204l-69 9 50 7-68 5 43 9-88 7 45 8-90 5 62 8-128 17 72-19-52-6 74-11-37-8 47-11-64-3 72-10z"/>
+  <g fill="#14383d">
+    <path d="M0 133l35 15 25-18 49 36 21-9 18 16 38 9 34 9 100 13-320 13zM720 166l-79 18-34 8-61 12 174 5z"/>
+    <path d="M99 183q9-58-16-98l8 1q29 41 19 99zM88 88Q34 58 11 101q27-15 56-10-39 5-42 35 27-29 61-31-39 24-31 54l35-54q27 5 48 36 0-25-25-40l55 11q-22-34-70-20 27-25 56-23-34-16-65 17-13-35-55-35 38 12 54 47z"/>
+    <path d="M0 356l62-9 51 4 79-15 22 5-54 9 91 7L0 400zM0 365l358-7-119 18 69 3-38 21H0z"/>
+    <path d="M257 293q116 31 248-4l-52 30-157 1zM374 295V123h5v172z"/>
+    <path d="M369 140q-10 92-69 137l68 9zM386 159l78 112-77 11q28-67-1-123z"/>
+  </g>
+  <path fill="#fff2cf" d="M365 153q-16 83-56 119l55 7z"/>
+  <path stroke="#16383b" stroke-width="3" fill="none" d="M193 76q12-4 22 7 4-13 20-14m-3 34q13-3 18 6 5-13 19-10m-2-47q8 0 12 8 5-9 13-8"/>
+  <path stroke="#325d5c" stroke-width="4" d="M0 230h151m-69 12h162M0 263h112m40-3h119m298-33h151m-164 18h92m-53 32h125m-183 11h72M50 305h163m21 23h195m-36 10h130m-55 19h184m-43-37h111M439 381h171"/>
+  <path stroke="#e9d7ad" stroke-width="3" d="M33 250h98m9-17h85m16 51h42m255-25h119m-98 44h125m-527 8h88m167 39h112m78 21h118"/>
+</symbol>
+</svg>
+<header>
+  <div class="brand"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M3 27h34l-7 7H11zM17 4v20H3zM20 4v20h15z" fill="currentColor"/></svg>জলরেখা <small>সংবাদ আর্কাইভ</small></div>
+  <nav aria-label="ফলাফল দেখার ধরন">
+    <button aria-pressed="true" id="index">শিরোনাম</button>
+    <button aria-pressed="false" id="page">পত্রিকার পাতা</button>
+  </nav>
+</header>
+<main>
+  <div id="browse">
+    <div class="tools">
+      <div><div class="meta"><b>নদী ও জনপদ</b> · ১২ জুলাই ১৯৮৮</div><h1>খবর খুঁজুন</h1></div>
+      <form role="search"><input aria-label="খবরের শব্দ" type="search" value="পদ্মা"><button>খুঁজুন</button></form>
+    </div>
+    <div class="strap"><span id="count" role="status"></span><span>কাল্পনিক সংস্করণ</span></div>
+    <div id="stories"></div>
+    <div id="empty" hidden>অন্য কোনো শব্দ দিয়ে খুঁজুন। <button class="back">সব খবর দেখুন</button></div>
+  </div>
+  <article hidden>
+    <button class="back">← ফলাফলে ফিরুন</button>
+    <div class="paper"><div class="meta" id="source"></div><h1 tabindex="-1" id="headline"></h1><div id="reading"></div></div>
+  </article>
+  <footer class="end"><span>জলরেখা · নকশার নমুনা</span><span>সব লেখা ও ছবি কাল্পনিক</span></footer>
+</main>
+<script>
+const reports=[
+ ['নৌপথ','পদ্মার বুকে আবার পাল তুলেছেন মাঝিরা','ভোরের আলো ফুটতেই ঘাটে ভিড়ছে সারি সারি নৌকা। চর থেকে হাটে পৌঁছাচ্ছে ধান আর সবজি।','তিন দিন স্রোতের তোড়ে নৌকা চলেনি। আজ সকাল থেকে দুই পাড়ের মানুষ আবার যাতায়াত শুরু করেছেন।'],
+ ['শিক্ষা','চরের স্কুলে ফিরল পাঠাগার','পদ্মার ভাঙনে ঘর সরানোর পর পুরোনো বইগুলো আবার সাজিয়েছে শিক্ষার্থীরা।','ছুটির পরও এক ঘণ্টা খোলা থাকবে পাঠাগার। পাশের গ্রামের শিশুরাও বই ধার নিতে পারবে।'],
+ ['কৃষি','নতুন চরে ধানের বীজতলা','পদ্মার পানি নামতেই নরম পলিমাটিতে বীজ বুনছেন কৃষকেরা।','বৃষ্টির আগেই চারা তৈরির কাজ শেষ করতে চায় গ্রামের বারোটি পরিবার।']
+]
+const $=s=>document.querySelector(s)
+const bn=i=>i.toLocaleString('bn-BD')
+const art='<svg class="art" role="img" aria-label="লাল সূর্যের আলোয় পালতোলা নৌকা" viewBox="0 0 720 400"><use href="#river"/></svg>'
+let page=false, position=0, originButton, query=$('input').value
+function render(){
+  $('article').hidden=true
+  $('#browse').hidden=false
+  $('#page').setAttribute('aria-pressed',String(page))
+  $('#index').setAttribute('aria-pressed',String(!page))
+  const ids=reports.map((_,i)=>i).filter(i=>reports[i].join(' ').normalize().includes(query))
+  $('#count').textContent=(query?'“'+query+'” · ':'')+(ids.length?bn(ids.length)+'টি খবর':'কোনো খবর পাওয়া যায়নি')
+  $('#empty').hidden=ids.length>0
+  const story=i=>{
+    const [section,title,summary]=reports[i]
+    const content='<span class="section">'+section+' · কলাম '+bn(i+1)+'</span><span class="title">'+title+'</span>'
+    const image=i===0?art:''
+    return '<button class="story" data-id="'+i+'">'+(!page?image:'')+'<span>'+content+(page?image:'')+'<span class="summary">'+summary+'</span><span class="more">পুরো খবর পড়ুন →</span></span></button>'
+  }
+  const [lead,...others]=ids
+  const body=$('#stories')
+  body.innerHTML=''
+  if(!ids.length)return
+  const rest=others.map(story).join('')
+  if(page){
+    const jumps=ids.map(i=>'<button data-id="'+i+'">'+bn(i+1)+' · '+reports[i][0]+'</button>').join('')
+    body.innerHTML='<div class="paper"><div class="mast">জলরেখা</div><div class="strap"><span>১২ জুলাই ১৯৮৮</span><span>পৃষ্ঠা ১</span></div><div class="jump">'+jumps+'</div><div class="columns"><div class="front">'+story(lead)+'</div>'+(rest?'<aside>'+rest+'</aside>':'')+'</div></div>'
+  }else{
+    body.innerHTML=story(lead)+(rest?'<div class="pair">'+rest+'</div>':'')
+    if(lead===0)body.querySelector('.story').classList.add('lead')
+  }
+}
+function closeStory(){
+  $('article').hidden=true
+  $('#browse').hidden=false
+  originButton.focus({preventScroll:true})
+  window.scrollTo(0,position)
+}
+$('#stories').onclick=e=>{
+  const button=e.target.closest('button')
+  if(!button)return
+  position=window.scrollY
+  originButton=button
+  const i=Number(button.dataset.id)
+  const [section,title,summary,detail]=reports[i]
+  $('#source').textContent='১২ জুলাই ১৯৮৮ · পৃষ্ঠা ১ · কলাম '+bn(i+1)+' · '+section
+  $('#headline').textContent=title
+  $('#reading').innerHTML=(i===0?art:'')+'<p>'+summary+'</p><p>'+detail+'</p>'
+  $('#browse').hidden=true
+  $('article').hidden=false
+  $('#headline').focus({preventScroll:true})
+  window.scrollTo(0,0)
+}
+$('article button').onclick=closeStory
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('article').hidden)closeStory()})
+$('#index').onclick=()=>{page=false;render()}
+$('#page').onclick=()=>{page=true;render()}
+$('form').onsubmit=e=>{e.preventDefault();query=$('input').value.trim().normalize();render()}
+$('#empty button').onclick=()=>{query='';$('input').value='';render();$('input').focus()}
+render()
+</script>
+</html>

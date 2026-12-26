@@ -34,7 +34,7 @@ Before implementation, choose one observable success measure and one outcome to 
 
 Read only the relevant sections before committing to a design or implementation.
 
-- New journeys or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome). Test the riskiest assumption with the smallest useful end-to-end version before expanding.
+- New interfaces or major redesigns → [measure the outcome](METHODS.md#measure-the-outcome), [set a visual direction](DESIGN_RULES.md#art-direction) and [verify ten design outcomes](DESIGN_RULES.md#design-review). Test the riskiest assumption with the smallest useful end-to-end version before expanding. For a small UI change check only affected outcomes. Skip visual work for non-UI tasks.
 - Changes to ranking, prompts, models or agent behavior → [compare repeated results](METHODS.md#compare-repeated-results).
 - In every project, consider CPU, memory and disk impact. For a new workload, performance issue or material change in resource use, [profile and optimize](METHODS.md#resource-efficiency) the relevant path. Benchmark Rust or Go only where justified. Skip unrelated performance work for small edits.
 - Changes to data flows, dependencies, permissions or consequential actions → [targeted security checks](METHODS.md#data-and-access).
@@ -89,7 +89,7 @@ Choose a product-specific visual direction, platform, stack, and up to three pri
 ## A. Build a new app
 
 1. Complete the PRD above. Choose a working name if none was supplied. Ground each feature in a user task and define a testable result.
-2. Read [the design rules](DESIGN_RULES.md). Build the shell with navigation, tokens, and one representative view using realistic sample content. Show the rendered shell before connecting business logic. Continue after the preview unless the user requested an approval checkpoint.
+2. Read [the design rules](DESIGN_RULES.md). Render two lightweight alternatives for the key decision, choose one against the brief and build its shell with real navigation, tokens and one representative view. Show the rendered shell before connecting business logic. Continue after the preview unless the user requested an approval checkpoint.
 3. Implement the primary journey end to end first. Connect the actual data source where required and exercise validation, persistence, and recovery. Add the remaining agreed features one at a time. Verify library behavior against the installed version and its official docs when uncertain.
 4. Run the applicable [QA checks](QA_CHECKLIST.md). Fix the highest-impact findings and repeat the affected checks.
 

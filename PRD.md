@@ -16,6 +16,9 @@ Use this structure for a new build or redesign. The agent fills it from the brie
 - Reference and specific quality to borrow
 - Brand, content, language, device, and accessibility needs
 - Main view, primary action, and navigation
+- What should people notice first? Which product-specific object or interaction helps them decide? What can be removed?
+- For major UI work, which two compositions will use the same content? Specify the priority task, target devices, performance budget, protected outcome and what would make either version lose.
+- What unprompted task will representative users try? Define completion, acceptable errors, comparison method and the decision threshold before testing.
 
 ## First release or redesign priorities
 

@@ -4,10 +4,20 @@
 - Use a design reference to identify qualities such as density, typography, and pacing. Translate those qualities into an original interface.
 - Define reusable tokens for typography, spacing, color, radii, and borders. Align elements to a shared grid and use consistent gaps to group related controls.
 - Choose a palette suited to the brand, content, and lighting conditions. For a restrained workspace, try neutral surfaces with one accent. Reserve the accent for primary actions and selected states. Communicate status through labels or icons as well as color.
-- Use 1px hairlines for separation. Avoid generic gradients, heavy shadows, nested cards, and decorative badges that compete with the content.
+- Separate groups with space and alignment first. Use hairlines, shadows, texture or imagery only for a clear grouping, depth or brand purpose. Remove competing decoration and avoid nested cards.
 - Give controls visible hover, focus, pressed, and disabled states. Use brief feedback for clicks and respect reduced-motion preferences.
 - Use content-shaped skeletons when the layout is known. For longer operations, show contextual progress and explain how the user can recover from errors.
 - Design narrow layouts around the same primary task. Reflow content, keep touch targets usable, and preserve keyboard access and text contrast.
+
+## Art direction
+
+Start with a real moment. Who is here, what can they see, what are they trying to decide, and what would a mistake cost? Look for the hardest part in existing screens, support evidence or the current workaround. Mark an inferred need as an assumption. Write one sentence connecting a visual choice to the desired behavior. Decide in the existing PRD or work note. Skip a separate design document.
+
+Choose a visual language from the material itself. For an archive, a dateline and a source crop can orient readers. For a dispatch console, align exceptions by urgency and expose the next safe action. For a shop, let accurate product imagery, variation and total price carry the decision. Retain an established identity unless a change serves the brief. Use relevant references for specific qualities. Never reproduce another product's identity or invent proof, customer quotes or live metrics.
+
+Set a recognizable silhouette before adding polish. Place the focal object, control the rhythm of dense and quiet regions, and align labels and values to a shared edge or baseline. Inspect the render small and in grayscale. If hierarchy disappears, change size, contrast or composition. If swapping the logo makes the screen fit an unrelated business, replace generic visuals with an interaction or asset specific to this product. Preserve familiar conventions for navigation, forms and risky actions.
+
+Specify what earns visual emphasis. Choose type by real glyph coverage and reading distance. Compare text wrapping with fallback fonts. Crop authorized imagery deliberately at each size with its subject intact. Provide useful alternatives, reserve dimensions and check the missing-asset state. Use color to direct attention with a second signal for status. Choreograph motion only to preserve orientation, confirm an action or explain a change. Keep the outcome legible with motion disabled.
 
 ## Product-specific decisions
 
@@ -42,6 +52,25 @@ Choose specialist techniques by what they communicate. A campaign page may earn 
 | Reuse a validated brand direction across screens | [Anthropic Skill Creator](https://github.com/anthropics/skills/tree/main/skills/skill-creator) when a separate reusable skill is requested | Capture tokens, asset choices, voice and component states in the target project's existing design documentation. Apply them to a second screen with different content. |
 
 Keep semantic names for surface, text, action, focus, success and error roles. Define how each component behaves across pointer, touch, keyboard, narrow widths and supported themes. For charts, label units and comparison periods and provide a readable alternative to color encoding. For forms, keep labels visible and explain recovery beside the affected input.
+
+## Design review
+
+For a major interface, agree on a primary task, a protected outcome and observable targets before comparing variants. Evaluate the implemented journey in the running product. Mark each row **verified**, **failed** or **unknown** and cite a concrete observation or artifact for each verified row. One point per verified row. Keep failures and unknowns visible. Do not rescale partial evidence. Score only the stated journey, version and environment. A perfect review needs all ten, no open blockers and actual representative-user evidence. Never present this score as a world ranking or a guarantee.
+
+| Outcome | Evidence required |
+| --- | --- |
+| 1. Value | A person can complete the priority task through its normal entry point. Confirm the underlying result against the agreed target and protected outcome. |
+| 2. Wayfinding | Replay entry, first choice, interruption and return. Confirm the right destination, context and next action without hidden instructions. |
+| 3. Visual identity | Compare two distinct compositions on identical content. Identify the product-specific choice retained and show why it helps at a second point in the journey. |
+| 4. Hierarchy | Inspect the actual focal point, visual reading order, alignment and relative emphasis at narrow and wide sizes. Confirm the primary content survives the densest state. |
+| 5. Type and language | Inspect real names, long labels, dates, amounts, missing values and fallback fonts. Check the target scripts for clipping and meaning. Confirm actions and errors read naturally. |
+| 6. Adaptation | Demonstrate reflow at the smallest supported size, an intermediate width and a wide view. Check zoom, orientation, sticky surfaces and the on-screen keyboard where relevant. |
+| 7. Feedback and recovery | Exercise busy, empty, error, retry and success where applicable. Check focus, preserved work, truthful confirmation and prevention of duplicate effects. |
+| 8. Inclusive access | Test applicable keyboard, assistive technology, touch, contrast and motion behavior. Capture accessible names, focus order and announcements for changes. |
+| 9. Responsiveness | Measure the real interaction against a declared device and budget. Check visible feedback, layout stability and readiness under a representative delay. Label lab results. |
+| 10. User validation | Representative participants try the agreed task without coaching. Record anonymized attempts, completions, errors and the preference or comfort finding separately. Compare against the predefined target and explain uncertainty. |
+
+Prioritize a blocked task, inaccessible controls, misleading actions and lost work over cosmetic scores. A critical defect blocks readiness regardless of the count. Fix the biggest remaining issue within scope, replay the failed case and inspect the neighboring state. Stop when acceptance criteria hold or further changes lack evidence. Report the decisive trade-off, remaining gaps and the next useful test. For a small edit, report the relevant checks without a score.
 
 ## Compare the rendered result
 
