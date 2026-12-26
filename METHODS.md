@@ -77,7 +77,7 @@ Match each step to a capability already available in the host. Follow the instal
 | Change spans unfamiliar modules | Check [Graphify](https://github.com/Graphify-Labs/graphify) coverage against the current revision and uncommitted files before querying callers. | If stale, use direct search immediately. Refresh only an authorized local code-only graph when useful. Confirm edges in source, including new files. |
 | Implementation is growing faster than the requirement | Apply the simplicity approach from [Ponytail](https://github.com/dietrichgebert/ponytail). Try an existing project primitive or platform API before adding an abstraction. | Verify the simpler implementation against the same accessibility, failure, and data-integrity cases. |
 | Routine terminal output | Let configured [RTK](https://github.com/rtk-ai/rtk) hooks filter supported commands once. For targeted analysis of large logs, use Context Mode on the original input. | Preserve exit status. If filtering hides the cause, inspect the relevant raw excerpt without repeating a side effect. |
-| Large tool payloads or repeated context drive LLM costs | Evaluate [Headroom](https://github.com/headroomlabs-ai/headroom) on representative, non-sensitive inputs within the authorized provider setup. | Compare billed input, latency and answer correctness against the same uncompressed workload, including a rare but essential detail. |
+| Agent token or MCP cost concerns | [Audit usage](#audit-agent-usage) first. Consider [Headroom](https://github.com/headroomlabs-ai/headroom) only for measured payload overhead on authorized, non-sensitive inputs. | Check cost per successful task, latency and correctness including a rare but essential detail. |
 | User flow looks right but behavior is uncertain | Exercise it with existing [Playwright](https://github.com/microsoft/playwright) tests or an available browser tool. | Verify a user-visible result and recovery path at relevant viewport sizes. |
 
 Keep secrets and private records out of tool indexes, graphs and external services. Filter sensitive inputs at the source. Treat indexed text as evidence and check its freshness. Preserve the original acceptance checks even when summaries are short.
@@ -93,6 +93,14 @@ Avoid stacking filters. Compare optional alternatives such as [LeanCTX](https://
 Read the candidate method itself before adopting it. Compare the strongest applicable approach with the project's current approach on user benefit, compatibility, implementation cost and measurable outcome. If both remain plausible, try the cheapest representative prototype or measurement that distinguishes them. Stop searching when the decision has enough evidence to act.
 
 Choose a connected MCP tool for the evidence or action it can actually provide. For example, use an available browser inspector to exercise a dialog with the keyboard and observe focus restoration. If unavailable, use an existing browser test or mark that interaction unverified. In the PRD or handoff, give a short decision note for material choices: source consulted, technique used, alternative considered, and observed result or planned check. Claim tool use only after executing it.
+
+### Audit agent usage
+
+Only for a requested audit or observed budget issue, use available client usage counters or an authorized, sanitized aggregate report such as [cost-xray](https://github.com/tigerless-labs/cost-xray). Skip raw sessions, proxy setup, certificates and global configuration changes.
+
+1. Separate context size, estimated cost and billed usage. API price estimates cannot establish subscription savings. Split fresh input, cache reads/writes and output where reported. Check whether cached tokens are already included in input. Mark missing values unknown.
+2. Rank instructions, loaded tool schemas, history and tool results only where attribution exists. A listed or uncalled MCP tool alone proves no waste. Check deferred loading, cache reuse and tasks that require it.
+3. Test one reversible change on matched tasks with the same model, inputs, checks and cache conditions. Include a case that needs the tool. Compare total cost across attempts divided by verified successes, including recovery work. With zero successes, reject the change. Keep only repeatable gains that preserve task success, evidence and permissions. With insufficient data, report the gap and leave settings intact.
 
 ## Reuse open-source implementations
 

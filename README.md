@@ -53,6 +53,16 @@ Skill-এর নাম আর কাজটা বললেই হবে। প�
 
 Context Mode ও RTK-এর সঙ্গে নতুন করে LeanCTX install করতে হবে না। [পদ্ধতি](METHODS.md#reuse-context-without-losing-evidence) · [তুলনার ফল ও সীমা](MAINTAINING.md#context-retrieval-comparison)
 
+## Coding agent-এর token খরচ বেড়ে গেলে
+
+যে client-এ কাজ করছ সেখানে লিখো
+
+```text
+$top1-vibe-system এই কাজের token খরচ যাচাই করো। Cache আর MCP-এর খরচ কতটা বোঝা যাচ্ছে দেখাও। একই মান বজায় রেখে খরচ কমানোর একটি উপায় পরীক্ষা করো। Global settings অপরিবর্তিত রাখো।
+```
+
+Agent বিদ্যমান usage হিসাব বা অনুমোদিত, সংবেদনশীল তথ্যবিহীন cost-xray সারাংশ ব্যবহার করবে। কোনো tool একবারও ব্যবহার হয়নি বলে সেটি বন্ধ করবে না। খরচের প্রমাণ না থাকলে কী মাপা যায়নি তা জানাবে। [খরচ যাচাইয়ের নিয়ম](METHODS.md#audit-agent-usage)
+
 ## CPU, RAM আর disk খরচ কখন কমাবে
 
 প্রতিটি project-এ agent দেখবে পরিবর্তনটি কতটা CPU, RAM বা disk ব্যবহার করতে পারে। খরচ বেশি হলে আগে মাপবে কোন ধাপে সময় বা জায়গা যাচ্ছে। যেমন, বড় file একবারে memory-তে না তুলে অল্প অল্প করে পড়লেই অনেক সময় সমস্যার সমাধান হয়।
