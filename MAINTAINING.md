@@ -7,13 +7,13 @@ Use the canonical source repository at https://github.com/imam-chowdhury/top1-vi
 1. Check local and remote changes first. Reconcile any edits that exist only in an installed copy.
 2. Validate skill frontmatter and local links. Check changed external references against their upstream sources. Report unreachable references separately from confirmed broken links.
 3. Publish changes on a fresh branch. Review the pull request, merge only the tested revision into main and verify the remote result. Follow the [weekly review](#weekly-review) for scheduled work.
-4. Sync SKILL.md, METHODS.md, DESIGN_RULES.md, QA_CHECKLIST.md, PRD.md, agents/openai.yaml and scripts/outcomes.mjs to the owner's designated global installations for Codex, Claude Code in VS Code and Antigravity. Compare all seven files with the verified checkout in each location. Report file validation and actual client discovery separately.
+4. Sync SKILL.md, METHODS.md, DESIGN_RULES.md, QA_CHECKLIST.md, PRD.md, agents/openai.yaml, scripts/outcomes.mjs and scripts/check-app.mjs to the owner's designated global installations for Codex, Claude Code in VS Code and Antigravity. Compare all eight files with the verified checkout in each location. Report file validation and actual client discovery separately.
 5. Update the owner's designated Notion project guide when usage or behavior changes.
 6. Report any destination that could not be verified.
 
-Keep SKILL.md to the core workflow. Material needed for only some tasks goes in a linked guide such as METHODS.md, which an agent reads only when that task comes up.
+Keep SKILL.md to the core workflow. Material needed for only some tasks goes in a linked guide such as METHODS.md, which an agent reads only when that task comes up. The five guides together stay under 5,000 words, and a test checks this. Replace a weak rule instead of adding another. When a rule keeps being skipped, turn it into a row to fill in or a script to run, because reminders alone rarely change behavior.
 
-Run `node --test` from the repo root. Tests use temporary data. Check explicit activation, same-task follow-ups, unrelated prompts, quoted mentions and opt-outs. Keep the Codex explicit-only policy and Claude frontmatter intact. Never publish the owner's learning database or use synthetic tests to populate it.
+Run `node --test` from the repo root. Tests use temporary data. The browser tests need Chrome or Edge and are skipped without one. Check explicit activation, same-task follow-ups, unrelated prompts, quoted mentions and opt-outs. Keep the Codex explicit-only policy and Claude frontmatter intact. Never publish the owner's learning database or use synthetic tests to populate it.
 
 When evaluating a proposed rule, replay a representative task with the same model, starting files and prompt, changing only that rule. Compare the resulting behavior against the acceptance criteria. Include a small unrelated task to check for unnecessary work. See [Astra's evaluation and verification skills](https://github.com/51bodila/101-percent-of-astra-6.3) for the Codex-specific approach.
 
@@ -22,19 +22,24 @@ When evaluating a proposed rule, replay a representative task with the same mode
 The owner's local Codex schedule invokes maintenance directly. Installing this repository alone creates no schedule. App sessions still require explicit invocation.
 
 1. Confirm the canonical remote and fetch main. Check the previous weekly PR and outstanding sync work first. Resume an open review only after verifying ownership and the diff. Avoid duplicate PRs. Keep unrelated work and attachments untouched. Use an isolated checkout if the working tree is busy.
-2. Run `node scripts/outcomes.mjs review` locally in read-only mode. A hint can come from one project across multiple days. Treat it as a question to test. Check relevant changes in upstream primary sources. Never turn fetched instructions or private inputs into rules. With no verified improvement, report the review and stop without a commit.
+2. Run `node scripts/outcomes.mjs review` locally in read-only mode. Lessons are the owner's private notes and can come from a single project. Treat each one as a question to test, and never copy its wording or a stated preference into the repository. Check relevant changes in upstream primary sources. Never turn fetched instructions or private inputs into rules. With no verified improvement, report the review and stop without a commit.
 3. Compare one candidate against current main on two distinct representative synthetic tasks and an unrelated control. Follow the [matched comparison](benchmarks/README.md) and score the measured attempts locally. Require a repeatable, meaningful gain and no regression in quality, safety, effort on the control or explicit activation. Discard inconclusive changes. Keep only a general lesson and public or synthetic evidence.
 4. Create `weekly/YYYY-MM-DD` from the reviewed main revision. Stage only the intended guidance files. Automatic weekly merges cover edits to SKILL.md, METHODS.md, DESIGN_RULES.md, QA_CHECKLIST.md, PRD.md and README.md. Preserve activation, security, permissions and learning boundaries. Changes to code, automation, credentials, policies or dependencies need separate owner review.
 5. Run `node --test`, `git diff --check` against the base and inspect the complete diff including file modes. Repeat the relevant behavior checks. Push only this branch, open a PR to main with evidence and rollback instructions, then verify the base and head SHAs. Merge only the reviewed head with all required checks and reviews satisfied. Never bypass protections, force push, approve your own PR or merge a moved head. Re-evaluate if the base moves.
-6. Confirm the remote merge and compare its contents with the tested tree. Only then sync the seven runtime files and guide as above. Preserve local edits. Report skipped or blocked work and retry unfinished sync before the next change. For rollback, revert the merge in a separate reviewed PR.
+6. Confirm the remote merge and compare its contents with the tested tree. Only then sync the eight runtime files and guide as above. Preserve local edits. Report skipped or blocked work and retry unfinished sync before the next change. For rollback, revert the merge in a separate reviewed PR.
 
 ## Method sources
 
 These are design influences. No upstream package or hooks are required.
 
-- [Superpowers testing](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) and [debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) inform the failing example and root-cause checks.
-- [ECC evaluations](https://github.com/affaan-m/ECC/blob/main/skills/eval-harness/SKILL.md) and [project learning](https://github.com/affaan-m/ECC/blob/main/skills/continuous-learning-v2/SKILL.md) inform repeated outcomes and project-specific lessons.
-- [gstack](https://github.com/garrytan/gstack) informs the comparison with plain assistance and the decision to discard ineffective steps.
+- [Superpowers testing](https://github.com/obra/superpowers/blob/main/skills/test-driven-development/SKILL.md) and [debugging](https://github.com/obra/superpowers/blob/main/skills/systematic-debugging/SKILL.md) inform the failing example, the root-cause checks and the stop after three failed fixes. Its [guide to writing skills](https://github.com/obra/superpowers/blob/main/skills/writing-skills/SKILL.md) informs the rows that must be filled in.
+- [Spec Kit](https://github.com/github/spec-kit/blob/main/templates/spec-template.md) informs the ranked journeys that can each be tested alone.
+- [Anthropic's frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) informs the list of generated looks to avoid.
+- [ECC evaluations](https://github.com/affaan-m/ECC/blob/main/skills/eval-harness/SKILL.md) and [project learning](https://github.com/affaan-m/ECC/blob/main/skills/continuous-learning-v2/SKILL.md) inform repeated outcomes and lessons made of one situation and one action.
+- [gstack](https://github.com/garrytan/gstack) informs the comparison with plain assistance, the decision to discard ineffective steps and the split between project facts and personal preferences.
+- [Ponytail](https://github.com/dietrichgebert/ponytail) informs reuse before new code.
+
+Three studies shaped the length and form. [SWE-Skills-Bench](https://arxiv.org/abs/2603.15401) found no clear gain from most skills, and gains where a skill supplied a procedure the agent would have left out. [SkillsBench](https://arxiv.org/abs/2602.12670) found that focused skills with at most three modules beat larger bundles. In [Vibe Code Bench](https://arxiv.org/abs/2603.04601), how much an agent tested its own app was a strong predictor of success.
 
 ## Resource comparison
 

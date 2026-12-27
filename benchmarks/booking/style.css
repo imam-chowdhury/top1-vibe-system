@@ -1,0 +1,87 @@
+/* A clinic wall in two coats of paint, and the yellow slip a patient is handed at the desk. */
+:root {
+  --ink: #12332b;
+  --pale: #f4f6ef;
+  --wall: #b4d3c3;
+  --paint: #1d6450;
+  --slip: #ffe680;
+  --paper: #fffef9;
+  --stop: #9b2315;
+  color: var(--ink);
+  font: 1.0625rem/1.7 "Noto Sans Bengali", "Nirmala UI", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100svh; padding-bottom: 3rem; background: var(--wall); }
+header { padding: .5rem 1rem 1.25rem; border-bottom: .5rem solid var(--paint); background: var(--pale); }
+main { padding: 1rem; }
+header > *, main > * { max-width: 44rem; margin-inline: auto; }
+h1 { font-size: clamp(1.75rem, 8vw, 3rem); line-height: 1.35; }
+h2 { font-size: 1.125rem; }
+a { color: inherit; text-underline-offset: .25em; }
+.home, nav a, .slip a, summary { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+input:not([type=radio]):focus-visible { outline-offset: 0; }
+
+button, .slip .button, .button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: .5rem 1.25rem;
+  border: 0;
+  background: var(--paint);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 600;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+button:hover, .button:hover { background: var(--ink); }
+button:active, .button:active { translate: 0 1px; }
+.stop { background: var(--stop); }
+.quiet { padding-inline: 0; background: none; color: inherit; text-decoration: underline; text-underline-offset: .25em; }
+.quiet:hover { background: none; }
+
+/* The slip hangs over the painted line. The line moves down with the text above it. */
+body:has(.slip) header { padding-bottom: 4.5rem; }
+body:has(.slip) .slip { margin-top: -4.5rem; }
+.slip {
+  margin-bottom: 1.5rem;
+  padding: 1.5rem 1.25rem 1rem;
+  border: 0;
+  background: var(--slip);
+  mask: radial-gradient(circle at 50% 0, #0000 5px, #000 5.5px) 0 0 / 1rem 100%;
+}
+.slip .button { margin-top: .75rem; }
+.time { font-size: clamp(2.25rem, 12vw, 4rem); font-weight: 700; line-height: 1.35; }
+.who { margin-top: .75rem; padding-top: .75rem; border-top: 2px dashed var(--ink); overflow-wrap: anywhere; }
+.mine { padding: .5rem 0; font-weight: 600; }
+
+.day { margin-top: 1.25rem; }
+.tear { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr)); padding: 0 1px 1px 0; background: var(--paper); list-style: none; }
+.tear a { display: grid; place-items: center; min-height: 3.25rem; margin: 0 -1px -1px 0; border: 1px dashed var(--paint); font-weight: 600; text-decoration: none; }
+.tear a:hover, .tear a:focus-visible { background: var(--slip); }
+.tear a:focus-visible { outline-offset: -4px; }
+
+form p, form button { margin-top: 1rem; }
+form .slip p { margin: 0; }
+form .slip .time + p { margin-bottom: .25rem; }
+label, legend { font-weight: 600; }
+legend { float: left; width: 100%; }
+fieldset label { display: flex; align-items: center; gap: .75rem; clear: both; padding: .5rem 0; font-weight: 400; line-height: 1.5; }
+input:not([type=radio]) { width: 100%; min-height: 3rem; padding: .5rem .75rem; border: 2px solid var(--paint); border-radius: 0; background: var(--paper); color: inherit; font: inherit; }
+[type=radio] { flex: none; width: 1.5rem; height: 1.5rem; accent-color: var(--paint); }
+[aria-invalid] { border-color: var(--stop) !important; }
+strong { display: block; margin-bottom: .5rem; color: var(--stop); }
+details { margin-top: 1rem; }
+summary { cursor: pointer; text-decoration: underline; text-underline-offset: .25em; }
+
+nav { display: flex; flex-wrap: wrap; column-gap: 1.25rem; }
+.list { padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: 7rem 1fr auto; column-gap: 1rem; align-items: start; padding: .75rem; border-bottom: 1px dashed var(--paint); background: var(--paper); }
+.list span { min-width: 0; overflow-wrap: anywhere; }
+.list li a { display: inline-block; padding: .5rem 0; }
+.list details { margin: 0; }
+.list summary { min-height: 2rem; }
+.list details[open] { grid-column: 1 / -1; }
+@media (max-width: 26rem) { .list li { grid-template-columns: 1fr auto; } .list b { grid-column: 1 / -1; } }
