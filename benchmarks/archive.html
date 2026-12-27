@@ -128,7 +128,16 @@ const reports=[
 const $=s=>document.querySelector(s)
 const bn=i=>i.toLocaleString('bn-BD')
 const art='<svg class="art" role="img" aria-label="লাল সূর্যের আলোয় পালতোলা নৌকা" viewBox="0 0 720 400"><use href="#river"/></svg>'
-let page=false, position=0, originButton, query=$('input').value
+// The address holds the search, the view and the open story, so Back, refresh and shared links all work.
+const saved=()=>new URLSearchParams(location.hash.slice(1))
+const openId=()=>Number(saved().get('story')??NaN)
+let page=saved().get('view')==='page', position=0, originButton, query=saved().get('q')??$('input').value
+$('input').value=query
+const address=story=>'#'+new URLSearchParams({q:query,...(page&&{view:'page'}),...(story&&{story})})
+function refresh(){
+  history.replaceState(null,'',address())
+  render()
+}
 function render(){
   $('article').hidden=true
   $('#browse').hidden=false
@@ -159,15 +168,23 @@ function render(){
 function closeStory(){
   $('article').hidden=true
   $('#browse').hidden=false
-  originButton.focus({preventScroll:true})
+  originButton?.focus({preventScroll:true})
   window.scrollTo(0,position)
 }
 $('#stories').onclick=e=>{
   const button=e.target.closest('button')
   if(!button)return
+  history.pushState({fromList:true},'',address(button.dataset.id))
+  openStory(Number(button.dataset.id),button)
+}
+function leaveStory(){
+  if(history.state?.fromList)return history.back()
+  history.replaceState(null,'',address())
+  closeStory()
+}
+function openStory(i,button=$('#stories [data-id="'+i+'"]')){
   position=window.scrollY
   originButton=button
-  const i=Number(button.dataset.id)
   const [section,title,summary,detail]=reports[i]
   $('#source').textContent='১২ জুলাই ১৯৮৮ · পৃষ্ঠা ১ · কলাম '+bn(i+1)+' · '+section
   $('#headline').textContent=title
@@ -177,12 +194,17 @@ $('#stories').onclick=e=>{
   $('#headline').focus({preventScroll:true})
   window.scrollTo(0,0)
 }
-$('article button').onclick=closeStory
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('article').hidden)closeStory()})
-$('#index').onclick=()=>{page=false;render()}
-$('#page').onclick=()=>{page=true;render()}
-$('form').onsubmit=e=>{e.preventDefault();query=$('input').value.trim().normalize();render()}
-$('#empty button').onclick=()=>{query='';$('input').value='';render();$('input').focus()}
+$('article button').onclick=leaveStory
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('article').hidden)leaveStory()})
+window.onpopstate=()=>{
+  if(reports[openId()])openStory(openId())
+  else if(!$('article').hidden)closeStory()
+}
+$('#index').onclick=()=>{page=false;refresh()}
+$('#page').onclick=()=>{page=true;refresh()}
+$('form').onsubmit=e=>{e.preventDefault();query=$('input').value.trim().normalize();refresh()}
+$('#empty button').onclick=()=>{query='';$('input').value='';refresh();$('input').focus()}
 render()
+if(reports[openId()])openStory(openId())
 </script>
 </html>

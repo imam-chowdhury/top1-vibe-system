@@ -18,8 +18,19 @@ test('explicit invocation and learning opt-outs remain configured', () => {
   assert.match(skill, /learning opt-outs/)
 })
 
-test('relative guide links and section anchors resolve inside the repository', () => {
+test('the guides stay short enough to be followed and name scripts that exist', () => {
+  const words = file => read(file).split(/\s+/).filter(Boolean).length
+  assert.ok(words('SKILL.md') <= 1200, 'SKILL.md has ' + words('SKILL.md') + ' words')
+  assert.ok(guides.reduce((sum, file) => sum + words(file), 0) <= 5000)
   for (const file of [...guides, 'README.md', 'MAINTAINING.md', 'benchmarks/README.md']) {
+    for (const [, script] of read(file).matchAll(/\bnode ((?:scripts|benchmarks)\/[\w./-]+)/g)) {
+      assert.ok(existsSync(resolve(root, script)), file + ' -> ' + script)
+    }
+  }
+})
+
+test('relative guide links and section anchors resolve inside the repository', () => {
+  for (const file of [...guides, 'README.md', 'MAINTAINING.md', 'benchmarks/README.md', 'benchmarks/booking/PRD.md']) {
     for (const [, link] of read(file).matchAll(/\]\(([^)]+)\)/g)) {
       if (/^https?:\/\//i.test(link)) continue
       const [target, anchor] = link.split('#')
@@ -36,6 +47,14 @@ test('relative guide links and section anchors resolve inside the repository', (
   }
 })
 
+test('SKILL.md leads to every section an agent reads only on demand', () => {
+  const skill = read('SKILL.md')
+  for (const [, title] of read('METHODS.md').matchAll(/^## (.+)$/gm)) {
+    const anchor = title.toLowerCase().replace(/[^\w -]/g, '').replaceAll(' ', '-')
+    assert.ok(skill.includes(`METHODS.md#${anchor}`), 'no trigger for ' + title)
+  }
+})
+
 test('major UI reviews require evidence and leave unobserved outcomes open', () => {
   const design = read('DESIGN_RULES.md').split('## Design review\n')[1].split('\n## ')[0]
   const rows = [...design.matchAll(/^\| (\d+)\. /gm)].map(match => Number(match[1]))
@@ -44,5 +63,5 @@ test('major UI reviews require evidence and leave unobserved outcomes open', () 
   assert.match(design, /Do not rescale partial evidence/)
   assert.match(design, /critical defect blocks readiness/)
   assert.match(read('SKILL.md'), /Skip visual work for non-UI tasks/)
-  assert.match(read('QA_CHECKLIST.md'), /missing participant evidence as unknown/)
+  assert.match(design, /\*\*verified\*\*, \*\*failed\*\* or \*\*unknown\*\*/)
 })

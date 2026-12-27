@@ -12,13 +12,28 @@ Use the same model and version, starting files, brief, budget, tools, fixtures a
 
 Before running, define the protected outcomes, minimum meaningful improvement, tolerable cost and a common effort unit. For design comparisons, randomize labels and use the same content, viewport and task with both versions. Keep participant observations separate from simulated walkthroughs. Use an authorized independent grader when possible. Include failed attempts in effort. Record how many repeats the approved budget allows. Never launch paid evaluation runs just to fill the table.
 
+## Booking sample
+
+Run `node benchmarks/booking/app.mjs` and open the printed address. The desk is at `/desk`, with the password shown in the terminal. The clinic and every booking are invented, and nothing leaves the computer. Its [filled PRD](booking/PRD.md) holds the request, the guesses and the measurements.
+
+The maintainer's agent built it on 27 December 2026 from one sentence while following the guides. That shows the steps can be followed to a working app. It is one supervised build and no comparison with plain assistance.
+
+| Checked | Result |
+| --- | --- |
+| `node --test benchmarks/booking/app.test.mjs` | 9 of 9 pass. Each of 21 rules removed on purpose made a test fail. |
+| `check-app.mjs` on six screens, phone and desktop | Nothing to fix |
+| Walkthrough in Chrome with Back, refresh, a double click, two people for one time, a lost answer, keyboard only and 200% text | Passes after fixing the four problems below |
+| Real phones, screen readers, real patients, hosting, backup | Not tested |
+
+The walkthrough found what the tests and the checker had missed. After booking, Back said the patient's own time was taken. After a lost answer the patient could not find a booking that was already stored. A painted line crossed the text at 200%. A focus ring covered an error message. The first three became rules in the guides.
+
 ## Bangla archive
 
 Open [the offline sample](archive.html) in a browser. All three articles, the publication and the illustration are fictional. Both modes use the same data. The headline view prioritizes scanning. The issue view offers direct jumps to numbered sections. This prototype tests finding a story and returning to results. It cannot verify OCR or historical accuracy.
 
 In a participant study, set the success threshold and target device before testing. Start with one mode per participant and counterbalance the order if testing both. Ask them to find the library story, identify its publication date and column, and return to their results. Avoid naming controls or pointing to the answer. Check the initial query, reading position and source after return. Record first choice, unassisted completion, errors and the visual preference separately. Use a fresh task for the second mode to reduce recall. [Usability testing guidance](https://www.gov.uk/service-manual/user-research/using-moderated-usability-testing)
 
-With Python Playwright and Chrome available, run `python benchmarks/check_archive.py` for a local browser smoke test of both modes. It checks six viewport widths, keyboard and simulated touch, source labels, navigation, scroll restoration, single matches and recovery from a long unmatched query. This does not measure participant outcomes, real device performance, screen reader use or assistive technology coverage.
+With Python Playwright and Chrome available, run `python benchmarks/check_archive.py` for a local browser smoke test of both modes. It checks six viewport widths, keyboard and simulated touch, source labels, navigation, Back and refresh from an open story, scroll restoration, single matches and recovery from a long unmatched query. This does not measure participant outcomes, real device performance, screen reader use or assistive technology coverage.
 
 ## Score locally
 
