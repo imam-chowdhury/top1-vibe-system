@@ -15,13 +15,14 @@ async function clinic(t) {
   const folder = mkdtempSync(join(tmpdir(), 'booking-'))
   const file = join(folder, 'clinic.sqlite')
   const clock = { now: Date.parse('2027-01-04T15:00:00+06:00') }
-  const server = await start({ file, password: 'right one', now: () => clock.now })
+  // An address, not a name: on a busy computer Node leaves the first address of a name after 250 ms.
+  const server = await start({ file, password: 'right one', host: '127.0.0.1', now: () => clock.now })
   t.after(async () => {
     await new Promise(done => server.close(done))
     rmSync(folder, { recursive: true, force: true })
   })
   async function open(path, form, cookie = '') {
-    const response = await fetch(`http://localhost:${server.address().port}${path}`, {
+    const response = await fetch(`http://127.0.0.1:${server.address().port}${path}`, {
       method: form ? 'POST' : 'GET', body: form && new URLSearchParams(form), headers: { cookie, connection: 'close' }, redirect: 'manual'
     })
     const [saved] = response.headers.getSetCookie()

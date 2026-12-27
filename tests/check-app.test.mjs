@@ -51,9 +51,11 @@ burn()</script>`,
   '/private': head('Private') + '<h1>Your bookings</h1>',
   // Work before the first words delays them. Work after them freezes a page people are already using.
   '/late': head('Late') + '<script>for (const end = performance.now() + 400; performance.now() < end;);</script><h1>Late</h1>',
-  '/frozen': head('Frozen') + `<h1>Frozen</h1><script>requestAnimationFrame(() => setTimeout(() => {
-for (const end = performance.now() + 400; performance.now() < end;);
-}, 100))</script>`
+  '/frozen': head('Frozen') + `<h1>Frozen</h1><script>new PerformanceObserver((list, watcher) => {
+watcher.disconnect()
+setTimeout(() => { for (const end = performance.now() + 400; performance.now() < end;); })
+}).observe({ type: 'paint', buffered: true })</script>`,
+  '/stuck': head('Stuck') + '<h1>Stuck</h1><script>addEventListener("load", () => setTimeout(() => { for (;;); }, 100))</script>'
 }
 
 let browser
@@ -108,19 +110,22 @@ test('each planted defect is reported once', { skip }, async () => {
   assert.equal(new Set(result.issues.map(issue => issue.text)).size, result.issues.length)
 })
 
-test('missing basics, blank pages, redirects and the wrong language are named', { skip }, async () => {
-  const [bare, blank, word, bangla, away, signedIn, secure] = await Promise.all([
-    check(browser, site + '/bare'), check(browser, site + '/blank'), check(browser, site + '/word'), check(browser, site + '/bangla'),
-    check(browser, site + '/private'), check(browser, site + '/private', { cookie: 'session=ok' }),
-    check(browser, site + '/private', { cookie: '__Host-session=ok' })
+test('missing basics, blank pages, redirects and the wrong language are named', { skip, concurrency: 2 }, async t => {
+  // Chrome on Windows keeps a whole core busy for each page it slows down, so never more than two at once.
+  const page = (path, judge, cookie) => t.test([path, cookie].join(' '), async () => judge(await check(browser, site + path, { cookie })))
+  const stays = result => assert.ok(!result.issues.some(issue => issue.text.includes('redirected')))
+  await Promise.all([
+    page('/bare', result => assert.deepEqual(texts(result, 'FIX').sort(), ['No viewport tag, so phones shrink the desktop page', 'The html tag has no lang', 'The page has no title'])),
+    page('/blank', result => {
+      assert.ok(texts(result, 'FIX').includes('The page is blank'))
+      assert.equal(result.measured.phone.lcp, undefined)
+    }),
+    page('/word', result => assert.ok(texts(result, 'FIX').some(text => text.startsWith('Wider than a 320px screen: p "longlong')))),
+    page('/bangla', result => assert.ok(texts(result, 'LOOK').includes('Mostly Bangla text but lang is "en"'))),
+    page('/private', result => assert.ok(texts(result, 'LOOK').some(text => text.startsWith('The app redirected to /good')))),
+    page('/private', stays, 'session=ok'),
+    page('/private', stays, '__Host-session=ok')
   ])
-  assert.deepEqual(texts(bare, 'FIX').sort(), ['No viewport tag, so phones shrink the desktop page', 'The html tag has no lang', 'The page has no title'])
-  assert.ok(texts(blank, 'FIX').includes('The page is blank'))
-  assert.equal(blank.measured.phone.lcp, undefined)
-  assert.ok(texts(word, 'FIX').some(text => text.startsWith('Wider than a 320px screen: p "longlong')))
-  assert.ok(texts(bangla, 'LOOK').includes('Mostly Bangla text but lang is "en"'))
-  assert.ok(texts(away, 'LOOK').some(text => text.startsWith('The app redirected to /good')))
-  for (const inside of [signedIn, secure]) assert.ok(!inside.issues.some(issue => issue.text.includes('redirected')))
 })
 
 test('only a freeze after the first words counts, and every address keeps its own picture', { skip }, async t => {
@@ -133,6 +138,12 @@ test('only a freeze after the first words counts, and every address keeps its ow
   assert.ok(late.measured.desktop.lcp > 400)
   assert.ok(frozen.measured.desktop.tbt > 300, String(frozen.measured.desktop.tbt))
   assert.deepEqual(readdirSync(shots).sort(), ['frozen-desktop.png', 'frozen-phone.png', 'late-day-1-desktop.png', 'late-day-1-phone.png', 'late-day-2-desktop.png', 'late-day-2-phone.png'])
+})
+
+test('a page that never answers ends with an explanation, not an endless wait', { skip, timeout: 60000 }, async t => {
+  const hasty = openBrowser(findBrowser(), 3000)
+  t.after(() => hasty.close())
+  await assert.rejects(check(hasty, site + '/stuck'), /No answer for 3 seconds/)
 })
 
 test('the command separates problems from being unable to check', { skip }, () => {

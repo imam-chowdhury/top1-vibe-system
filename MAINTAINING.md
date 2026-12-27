@@ -13,7 +13,7 @@ Use the canonical source repository at https://github.com/imam-chowdhury/top1-vi
 
 Keep SKILL.md to the core workflow. Material needed for only some tasks goes in a linked guide such as METHODS.md, which an agent reads only when that task comes up. The five guides together stay under 5,000 words, and a test checks this. Replace a weak rule instead of adding another. When a rule keeps being skipped, turn it into a row to fill in or a script to run, because reminders alone rarely change behavior.
 
-Run `node --test` from the repo root. Tests use temporary data. The browser tests need Chrome or Edge and are skipped without one. Check explicit activation, same-task follow-ups, unrelated prompts, quoted mentions and opt-outs. Keep the Codex explicit-only policy and Claude frontmatter intact. Never publish the owner's learning database or use synthetic tests to populate it.
+Run `node --test` from the repo root. Tests use temporary data. The browser tests need Chrome or Edge and are skipped without one. GitHub runs the same tests on Linux and Windows for every pushed branch. Merge only after both pass. Check explicit activation, same-task follow-ups, unrelated prompts, quoted mentions and opt-outs. Keep the Codex explicit-only policy and Claude frontmatter intact. Never publish the owner's learning database or use synthetic tests to populate it.
 
 When evaluating a proposed rule, replay a representative task with the same model, starting files and prompt, changing only that rule. Compare the resulting behavior against the acceptance criteria. Include a small unrelated task to check for unnecessary work. See [Astra's evaluation and verification skills](https://github.com/51bodila/101-percent-of-astra-6.3) for the Codex-specific approach.
 

@@ -47,7 +47,7 @@ export function findBrowser(env = process.env) {
   return [env.CHROME_PATH, ...({ win32: windows, darwin: mac }[process.platform] ?? linux)].filter(Boolean).find(existsSync)
 }
 
-export function openBrowser(executable) {
+export function openBrowser(executable, patience = 30000) {
   const profile = mkdtempSync(join(tmpdir(), 'check-app-'))
   const child = spawn(executable, [
     '--headless=new', '--remote-debugging-pipe', '--user-data-dir=' + profile,
@@ -81,6 +81,8 @@ export function openBrowser(executable) {
   })
   const send = (method, params = {}, sessionId) => new Promise((resolve, reject) => {
     calls.set(++id, { resolve, reject })
+    // A page stuck in a loop never answers.
+    setTimeout(() => reject(new Error(`No answer for ${patience / 1000} seconds. The page is frozen, the app is not responding or this computer is overloaded.`)), patience).unref()
     child.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + '\0')
   })
   return {
