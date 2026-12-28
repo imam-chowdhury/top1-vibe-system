@@ -16,6 +16,8 @@ test('explicit invocation and learning opt-outs remain configured', () => {
   assert.equal(read('agents/openai.yaml').trim(), 'policy:\n  allow_implicit_invocation: false')
   assert.match(skill, /Without activation, stop here and skip learning/)
   assert.match(skill, /learning opt-outs/)
+  // Without this row a skipped learning step looks the same as nothing to learn.
+  assert.match(skill, /^\| Learned \|/m)
 })
 
 test('the guides stay short enough to be followed and name scripts that exist', () => {

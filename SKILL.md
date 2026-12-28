@@ -70,7 +70,7 @@ Rerun a check only when something it depends on has changed. Report what you cou
 
 ## 6. Learn
 
-After a verified result, save at most two notes that would help on a different project. Skip read-only work, private work and learning opt-outs.
+After each verified result, follow-ups included, save at most two notes that would help on a different project. Skip read-only work, private work and learning opt-outs.
 
 - `node scripts/outcomes.mjs prefer ID "when" "what the user wants"` when the user states or corrects a preference.
 - `node scripts/outcomes.mjs learn ID "when this happens" "do this"` for a mistake and the check that now catches it.
@@ -80,7 +80,7 @@ Write general sentences without names of people, companies or projects. Keep fac
 
 ## 7. Hand over
 
-Answer all five in the user's language and plain words. Write `none` rather than leaving one out.
+Answer all six in the user's language and plain words. Write `none` rather than leaving one out.
 
 | Tell the user | Content |
 | --- | --- |
@@ -88,6 +88,7 @@ Answer all five in the user's language and plain words. Write `none` rather than
 | Checked | Each check with its result. Keep lab numbers, your own walkthrough and real users apart. |
 | Guessed | The choices to confirm |
 | Not tested | What could still be wrong |
+| Learned | The notes saved in step 6 |
 | Your decision | Publishing, paying, messaging people and deleting data each need a yes |
 
 Claim an improvement only with a before and after measurement. For a release question, start with go, hold or limited rollout and what would change the answer.
