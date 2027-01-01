@@ -15,6 +15,7 @@ Pick the rows that match what changed, by its effect and not by the size of the 
 - [ ] The screenshots match the chosen direction and show real content.
 - [ ] Back, forward, refresh and a copied link return to the same place.
 - [ ] A double click creates one result. A slow answer shows progress. A failed one keeps what was typed and can be retried.
+- [ ] For live search or dependent fields, change the input twice and finish the older read last. Only the current choice may set results, errors or loading state.
 - [ ] Empty, loading, error and full states were seen, with the longest real text and a missing image.
 - [ ] The whole journey works with the keyboard. Focus moves into a dialog and back out. Text at 200% stays usable.
 - [ ] Bangla conjuncts, marks, numerals and mixed-script search are correct.
